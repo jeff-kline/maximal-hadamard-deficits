@@ -148,8 +148,12 @@ theorem mix_maximal {h : ℕ} (hpos : 0 < h) {H : Matrix (Fin h) (Fin h) ℤ}
           exact Finset.sum_congr rfl fun i _ => by rw [lin (A a) i, lin (B b) i]; ring
       _ = T a b * ((h : ℤ) * ∑ k, (A a ⬝ᵥ xk k) * (B b ⬝ᵥ xk k)) := by rw [hq]
       _ = (h : ℤ) * ∑ k, (A a ⬝ᵥ xk k) * T a b * (B b ⬝ᵥ xk k) := by
-          rw [Finset.mul_sum, Finset.mul_sum]
-          exact Finset.sum_congr rfl fun k _ => by ring
+          have e : ∑ k, (A a ⬝ᵥ xk k) * T a b * (B b ⬝ᵥ xk k)
+              = T a b * ∑ k, (A a ⬝ᵥ xk k) * (B b ⬝ᵥ xk k) := by
+            rw [Finset.mul_sum]
+            exact Finset.sum_congr rfl fun k _ => by ring
+          rw [e]
+          ring
   have trace : ∑ i, Fq nA nB A B T (zi i) = (h : ℤ) * ∑ k, Fq nA nB A B T (xk k) := by
     unfold Fq
     rw [sum3_comm (Finset.range nA) (Finset.range nB) Finset.univ
