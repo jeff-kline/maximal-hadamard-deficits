@@ -1,0 +1,295 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=.88in,top=.85in,bottom=.8in,headheight=14pt,headsep=15pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\usepackage[expansion=false]{microtype}
+\ifdefined\pdfgentounicode\input{glyphtounicode}\pdfgentounicode=1\fi
+\definecolor{ink}{HTML}{184965}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Which deficits occur for maximal partial Hadamard matrices?},pdfauthor={Jeffery Kline}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Deficits of maximal partial Hadamard matrices}
+\fancyhead[R]{\small\color{ink}Version 1.0.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{^{\mathsf T}}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=9000\widowpenalty=9000\displaywidowpenalty=9000
+
+\title{\vspace{-2.15em}\bfseries Which deficits occur for maximal\\ partial Hadamard matrices?}
+\author{Jeffery Kline}
+\date{December 15, 2026\\[3pt]\small Version 1.0.0}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\maketitle
+\begin{abstract}
+Beder asked which numbers of rows a maximal set of mutually orthogonal $\pm1$ rows of a given length can have; a set is maximal when no further $\pm1$ row is orthogonal to all of its rows. For a length $n$ divisible by four, call $n$ minus the number of rows the deficit. Hall showed that sets of deficit at most 4 extend to Hadamard matrices, Verheiden extended this to deficit 7 with the help of a computer search, and an example of Hall's is maximal with deficit 8. We show that, over all lengths, the positive deficits of maximal sets are exactly 8, 12 and every integer from 14 on, and that each of them occurs at every sufficiently large power of two. Beyond Verheiden's range, deficits 9, 10, 11 and 13 are excluded: at least 1, 2, 3 and 1 further rows can always be added. The proof puts the rows in a unimodular lattice whose characteristic vector forces every vector of norm one to be a $\pm1$ row. The lattice vectors orthogonal to the rows form a unimodular lattice whose rank is the deficit, and the classification of unimodular lattices of small rank gives it a vector of norm one at deficits up to 7 and at 9, 10, 11 and 13. This proves Verheiden's theorem without a computer search and turns his remark on integral completions at deficits 9, 10, 11 and 13 into a statement about $\pm1$ rows. For the other deficits we place maximal arrays in the blocks of a Kronecker product with a Hadamard matrix of order $h$: a bilinear test lets two maximal arrays share the blocks, and a two-block lift transfers an array of twice the width. Seventy-three finite certificates, checked by an exact program, supply the inputs. For every Hadamard order $h$, the deficits of maximal sets at lengths $28h$, $32h$, $36h$ and $40h$ that are at most $16h$, $19h$, $21h$ and $23h$, respectively, are exactly 0, 8, 12 and every integer from 14 to that bound. At a single length, Beder's question remains open in general.
+\end{abstract}
+
+\section{Introduction}
+Choose mutually orthogonal $\pm1$ rows of length $n$, one at a time, until no further $\pm1$ row is orthogonal to all of them. How many rows can such a set end with? Beder~\cite[Section~2]{beder} asked which numbers of rows a maximal set of this kind can have. Craigen, Faucher, Low and Wares~\cite{cflw} call such a set a \emph{maximal partial Hadamard matrix}. Throughout, $n$ is a positive multiple of four; we call $n$ minus the number of rows the \emph{deficit}. A Hadamard matrix is maximal with deficit $0$.
+
+\sub{What was known}
+Hall proved that a set of deficit at most $4$ always extends to a Hadamard matrix (see~\cite[Theorem~3.1]{verheiden78}). Verheiden~\cite[Theorem~3.6]{verheiden78} extended this to deficit $7$; part of his proof is a computer search. His thesis~\cite[p.~17]{verheidenthesis} displays an example of Hall's: four orthogonal rows of length $12$ with no orthogonal $\pm1$ row, so deficit $8$ occurs. Verheiden's approach starts from the observation that the missing rows of a rational completion span a rational lattice whose Gram form is integral and unimodular. Using Kneser's classification~\cite{kneser}, Verheiden showed that the missing rows can be taken integral when the deficit is at most $7$, and noted~\cite[p.~11]{verheidenthesis} that at deficits $9$, $10$, $11$ and $13$ at least $1$, $2$, $3$ and $1$ of them can be taken integral. He also observed~\cite[pp.~5, 17]{verheidenthesis} that an integral completion need not be a $\pm1$ completion; his proof of the deficit-$7$ theorem makes the passage to $\pm1$ rows by a case analysis, partly by computer. The thesis draws these sections from two journal papers~\cite{verheiden78,verheiden79}; we did not obtain the full text of the second.
+
+Bulutoglu and Kaziska~\cite{bk} refuted two conjectures of Beder with a maximal $13\times32$ array, of deficit $19$, tabulated the sizes of maximal sets they found for $n\le64$, and showed that the Kronecker product of a maximal array with a Hadamard matrix is maximal. Craigen, Faucher, Low and Wares~\cite{cflw} gave maximal arrays with $2^t$ rows and $2^ts$ columns for odd $s>1$. Mark~\cite{frames} gave a maximal $12\times24$ array, of deficit $12$, and a maximal $16\times24$ array, of deficit $8$; Diakin~\cite[Theorem~1]{diakin} gave a maximal $28\times36$ array. Mark also showed that his parity witnesses can certify maximality only at deficits of at least $8$, because their defect is congruent to the deficit modulo $8$, and that the integer vectors orthogonal to the rows include one with all coordinates odd unless the row space contains an integer vector of odd coordinate sum; he notes that the second alternative does not assert that a $\pm1$ row exists, and that the congruence does not by itself prove the seven-row theorem~\cite[Section~8]{frames}. Kline~\cite{kline23} gave a maximal $18\times32$ array, of deficit $14$, and showed that at every sufficiently large multiple of four $n$, at least $n^{1/3}(\log n)^{2\varepsilon-1-o(1)}$ different numbers of rows in $[\,n-n^{2/3}(\log n)^\varepsilon,n)$ are sizes of maximal sets.
+
+\sub{Results}
+Our first result answers the deficit form of Beder's question when the length may vary.
+
+\begin{theorem}\label{thm:global}
+The positive integers $d$ for which some maximal partial Hadamard matrix has deficit $d$ are exactly
+\[
+ 8,\quad 12,\quad\text{and every integer } d\ge14 .
+\]
+Each of them is the deficit of a maximal partial Hadamard matrix of length $2^k$ for every sufficiently large $k$.
+\end{theorem}
+
+Theorem~\ref{thm:global} does not say that each such deficit occurs at every large multiple of four. It follows from the next two theorems.
+
+\begin{theorem}\label{thm:forbidden}
+Let $4\mid n$ and let $A$ consist of $n-d$ mutually orthogonal $\pm1$ rows of length $n$. If $d\in\{1,2,\dots,7\}\cup\{9,10,11,13\}$, then some $\pm1$ row is orthogonal to every row of $A$.
+\end{theorem}
+
+Applied repeatedly, Theorem~\ref{thm:forbidden} recovers Verheiden's theorem for deficits at most $7$, and shows that at least $1$, $2$, $3$ and $1$ further rows can be added at deficits $9$, $10$, $11$ and $13$. It does not say that a set of deficit $9$, $10$, $11$ or $13$ extends to a Hadamard matrix; at the lengths of Theorem~\ref{thm:window}, some sets of these deficits have a maximal extension with exactly $1$, $2$, $3$ and $1$ more rows (Section~\ref{sec:sharp}).
+
+\begin{theorem}\label{thm:window}
+Let $h$ be the order of a Hadamard matrix, including $h=1$ and $h=2$, and let $(b,M)$ be one of
+\[
+ (28,16),\qquad (32,19),\qquad (36,21),\qquad (40,23).
+\]
+The deficits at most $Mh$ of maximal partial Hadamard matrices of length $bh$ are exactly $0$, $8$, $12$ and the integers from $14$ to $Mh$.
+\end{theorem}
+
+Taking $b=32$ and $h$ a power of two gives Theorem~\ref{thm:global}. Section~\ref{sec:supplement} adds two finite ranges: when $h\ge2$ is a Hadamard order, the deficits at most $20$ at length $20h$, and at most $26$ at length $24h$, are exactly $0$, $8$, $12$ and the integers from $14$ to that bound.
+
+\sub{Method}
+For Theorem~\ref{thm:forbidden} we place the rows of $A$, scaled to norm one, in a unimodular lattice together with the characteristic vector $n e_1$ and the vectors $\tfrac n2(e_j-e_1)$. These extra vectors force every vector of norm one in the lattice to have odd integer coordinates, hence to be a $\pm1$ row. The lattice vectors orthogonal to $A$ form a unimodular lattice $K$ of rank $d$, and the classification of unimodular lattices of rank at most $13$~\cite{kneser,splag} supplies a vector of norm one in $K$ for the listed $d$. The step from integral to $\pm1$ rows is the one Verheiden did by computer; here the choice of characteristic vector does it for every $d$ at once.
+
+For Theorem~\ref{thm:window} we work in the blocks $\R^b\otimes w_i$ defined by the rows $w_i$ of a Hadamard matrix of order $h$. A maximal array in one block and full Hadamard matrices in the others give a maximal set, by the lemma of Bulutoglu and Kaziska. We add two tools. A \emph{bilinear test} (Section~\ref{sec:mix}) certifies that two maximal arrays with a common sub-array can share the blocks in any proportion. A \emph{two-block lift} (Section~\ref{sec:lift}) places a maximal array of width $2b$ in two blocks, which gives deficit $21$ at every length $32h$ with $h\ge2$. Seventy-three finite arrays of widths $20$ to $40$, each with a certificate checked by an exact program, supply the inputs, and an induction on $h$ covers every interval.
+
+\sub{What is new}
+We did not find Theorem~\ref{thm:global}, the exclusion of deficits $9$, $10$, $11$ and $13$ in Theorem~\ref{thm:forbidden}, Theorem~\ref{thm:window}, the bilinear test or the two-block lift in the sources we searched; the release repository records the search and its limits. As with Verheiden's 1979 paper, we did not obtain the full texts of his 1980 paper~\cite{verheiden80}, of the papers of Beder, of Bulutoglu and Kaziska and of Kneser, or of several background papers listed in the record; for these we rely on their bibliographic records, on publisher previews (Beder; Bulutoglu and Kaziska), and on the accounts of Verheiden's thesis, Elkies, Mark and later authors. Theorem~\ref{thm:forbidden} for $d\le7$, applied repeatedly, is Verheiden's theorem, given here a proof without computer search. The integral form of the statement for $d\in\{9,10,11,13\}$ is Verheiden's remark. The lattice classification is Kneser's, and the lemma on tensoring with a Hadamard matrix is that of Bulutoglu and Kaziska.
+
+\sub{Limitations}
+We do not determine the deficits at a single length in general. Theorem~\ref{thm:window} covers four families of lengths and deficits up to a multiple of $h$; at other lengths, and for larger deficits at these lengths, we say nothing beyond Theorem~\ref{thm:forbidden}. The large endpoints $Mh$ are what the certificates reach, not proved limits.
+
+\section{Deficits 9, 10, 11 and 13 allow another row}\label{sec:lattice}
+Throughout this section $4\mid n$, and $\Q^n$ carries the scaled form
+\[
+ (x,y)=\frac{x\Tr y}{n},\qquad Q(x)=(x,x).
+\]
+A $\pm1$ row of length $n$ has $Q=1$, and orthogonal rows remain orthogonal. A lattice is a finitely generated subgroup of $\Q^n$; it is \emph{integral} if $(x,y)\in\Z$ for all its vectors, and \emph{unimodular} if it is integral and equal to its dual $\Lambda^*=\{y:(x,y)\in\Z\text{ for all }x\in\Lambda\}$ in its span. A vector $c$ of an integral lattice is \emph{characteristic} if $(c,x)\equiv Q(x)\pmod 2$ for all $x$ in the lattice. On an integral lattice $Q(x+y)\equiv Q(x)+Q(y)\pmod2$, so it suffices to check this congruence on generators.
+
+\begin{lemma}\label{lem:ambient}
+Put $c=ne_1$. There is a unimodular lattice $U\subset\Q^n$ of rank $n$ in which $c$ is characteristic.
+\end{lemma}
+\begin{proof}
+Write $n=a^2+b^2+f^2+g^2$ by the four-square theorem. The rows of
+\[
+ \begin{pmatrix}
+ a&-b&-f&-g\\
+ b&a&-g&f\\
+ f&g&a&-b\\
+ g&-f&b&a
+ \end{pmatrix}
+\]
+are orthogonal with ordinary squared length $n$, so $n/4$ copies on the diagonal give a basis $u_1,\dots,u_n$ of $\Q^n$ that is orthonormal for $(\cdot,\cdot)$. Its sum $s$ has $Q(s)=n=Q(c)$. If $s\ne c$, the reflection $x\mapsto x-2\frac{(x,s-c)}{Q(s-c)}(s-c)$ is a rational isometry taking $s$ to $c$; apply it to the basis. The integer span $U$ of the resulting orthonormal basis is isometric to $\Z^n$, hence unimodular, and the sum $c$ of the basis is characteristic because $\sum_i k_i\equiv\sum_ik_i^2\pmod2$ for integers $k_i$.
+\end{proof}
+
+No Hadamard matrix of order $n$ is used. Now let $A$ consist of $n-d$ mutually orthogonal $\pm1$ rows of length $n$, viewed as vectors of $\Q^n$, and let $L$ be the lattice generated by $c$, the rows of $A$, and
+\[
+ p_j=\tfrac n2(e_j-e_1),\qquad 2\le j\le n .
+\]
+
+\begin{lemma}\label{lem:L}
+$L$ has rank $n$, it is integral, and $c$ is characteristic in $L$.
+\end{lemma}
+\begin{proof}
+The vectors $c,p_2,\dots,p_n$ already span $\Q^n$. For a row $a$ of $A$ we have $Q(a)=1$, $(c,a)=a_1=\pm1$ and $(a,p_j)=(a_j-a_1)/2\in\Z$; distinct rows are orthogonal. Also $Q(c)=n$, $(c,p_j)=-n/2$ and $(p_i,p_j)=\frac n4(1+[i=j])$, all integers because $4\mid n$. The characteristic congruence holds on every generator: $Q(a)=1\equiv a_1$, $Q(c)=(c,c)$, and $Q(p_j)=n/2\equiv-n/2=(c,p_j)\pmod 2$.
+\end{proof}
+
+\begin{lemma}\label{lem:M}
+The lattice $M=L+(U\cap L^*)$ is unimodular, and $c$ is characteristic in $M$.
+\end{lemma}
+\begin{proof}
+$L$ is integral, $U\cap L^*\subseteq U$ is integral, and $(L,L^*)\subseteq\Z$; so $M$ is integral. The congruence for $c$ holds on $L$ and on $U$, hence on $M$. For lattices of full rank, $(B+C)^*=B^*\cap C^*$, and applying this to $B^*,C^*$ and dualizing gives $(B\cap C)^*=B^*+C^*$. Hence, with $U^*=U$ and $L\subseteq L^*$,
+\[
+ M^*=L^*\cap(U+L)=(L^*\cap U)+L=M ,
+\]
+where the middle equality is the modular law for subgroups, valid because $L\subseteq L^*$.
+\end{proof}
+
+\begin{lemma}\label{lem:unit}
+Every $x\in M$ with $Q(x)=1$ is a $\pm1$ row.
+\end{lemma}
+\begin{proof}
+Since $c$ is characteristic, $x_1=(c,x)\equiv Q(x)=1\pmod2$, so $x_1$ is an odd integer. For each $j$, $(x_j-x_1)/2=(p_j,x)\in\Z$, so every $x_j$ is an odd integer. As $\sum_jx_j^2=nQ(x)=n$, every $x_j=\pm1$.
+\end{proof}
+
+\begin{lemma}\label{lem:split}
+$K=\{x\in M:(x,a)=0\text{ for every row $a$ of $A$}\}$ is a unimodular lattice of rank $d$.
+\end{lemma}
+\begin{proof}
+For $x\in M$, $x-\sum_a(x,a)a$ lies in $M$, since the coefficients $(x,a)$ are integers, and is orthogonal to every row. So $M$ is the orthogonal sum of the lattice spanned by the rows, which is isometric to $\Z^{n-d}$, and $K$. An orthogonal summand of a unimodular lattice is unimodular, and $K$ has rank $n-(n-d)=d$.
+\end{proof}
+
+The external input is the classification of unimodular lattices of small rank: every positive definite unimodular lattice of rank at most $7$ is isometric to $\Z^r$, and every one of rank $9$, $10$, $11$ or $13$ has a vector of norm one. Both follow from Kneser's classification of unimodular lattices of rank at most $16$~\cite{kneser}; see also~\cite[Chapter~16]{splag}. For ranks $9$, $10$ and $11$, Elkies~\cite[p.~646]{elkies} rederives the statement from his characterization of $\Z^n$ by short characteristic vectors; rank $13$ needs the classification itself.
+
+\begin{proof}[Proof of Theorem~\ref{thm:forbidden}]
+Let $d\le7$ or $d\in\{9,10,11,13\}$. By Lemma~\ref{lem:split} and the classification, $K$ contains a vector $x$ with $Q(x)=1$. By Lemma~\ref{lem:unit}, $x$ is a $\pm1$ row, and it is orthogonal to every row of $A$.
+\end{proof}
+
+\begin{corollary}\label{cor:iterate}
+Let $4\mid n$. A set of $n-d$ orthogonal $\pm1$ rows of length $n$ extends to a Hadamard matrix when $d\le7$, and it extends by at least $1$, $2$, $3$ and $1$ rows when $d=9$, $10$, $11$ and $13$ respectively.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:forbidden} repeatedly. Each added row lowers the deficit by one, and the deficits $d\le7$, $9\to8$, $10\to9\to8$, $11\to10\to9\to8$ and $13\to12$ stay in the set of Theorem~\ref{thm:forbidden} until the stated number of rows has been added.
+\end{proof}
+
+The first part is Verheiden's theorem~\cite[Theorem~3.6]{verheiden78}. The second part is the $\pm1$ form of his remark~\cite[p.~11]{verheidenthesis} that, at these deficits, $1$, $2$, $3$ and $1$ of the missing rows of a rational completion can be taken integral.
+
+\section{Combining maximal arrays}\label{sec:mix}
+Fix a Hadamard matrix $H$ of order $h$ with rows $w_1,\dots,w_h$, and a width $b$ divisible by four. For $v\in\R^b$ and $w\in\R^h$ let $v\otimes w\in\R^{bh}$ have entries $(v\otimes w)_{(r,k)}=v_rw_k$. Write a vector $y\in\R^{bh}$ as the $b\times h$ matrix $X$ with $X_{rk}=y_{(r,k)}$; then $y\cdot(v\otimes w)=v\Tr Xw\Tr$, treating $w$ as a row. For each $i$, the \emph{block} $i$ is the subspace $\R^b\otimes w_i$. Blocks are mutually orthogonal, since $(v\otimes w_i)\cdot(v'\otimes w_k)=(v\cdot v')(w_i\cdot w_k)$.
+
+Put an orthogonal $\pm1$ array $C_i$ of width $b$ into block $i$, that is, take the rows $c\otimes w_i$ for $c$ a row of $C_i$. The result is an orthogonal $\pm1$ array of length $bh$ and deficit $\sum_i(b-|C_i|)$. Call block $i$ \emph{full} if $C_i$ is a Hadamard matrix of order $b$. A $\pm1$ row $y$ is orthogonal to all these rows if and only if $C_iXw_i\Tr=0$ for every $i$; in a full block this says $Xw_i\Tr=0$.
+
+For an orthogonal $\pm1$ array $P$ of width $b$ put
+\[
+ \mathcal V(P)=\{x\in\{-1,1\}^b:Px=0\}.
+\]
+
+\begin{lemma}\label{lem:columns}
+Suppose every block is full or holds an array containing the rows of $P$. If a $\pm1$ row $y$ is orthogonal to all rows, then $PX=0$, so every column of $X$ lies in $\mathcal V(P)$.
+\end{lemma}
+\begin{proof}
+Each block gives $PXw_i\Tr=0$, and the $w_i$ form a basis of $\R^h$.
+\end{proof}
+
+With $P$ equal to a maximal array $C$, $\mathcal V(C)$ is empty, and Lemma~\ref{lem:columns} gives the lemma of Bulutoglu and Kaziska~\cite{bk}: copies of $C$ in some blocks and full blocks elsewhere form a maximal set.
+
+\subsection{A bilinear test}
+\begin{proposition}\label{prop:bilinear}
+Let $P$, $A$ and $B$ be $\pm1$ arrays of width $b$ such that $P$ over $A$ and $P$ over $B$ are orthogonal arrays, of deficits $d$ and $e$. Suppose there is a real matrix $T$ with
+\begin{equation}\label{eq:bilinear}
+ (Ax)\Tr T(Bx)>0\qquad\text{for every }x\in\mathcal V(P).
+\end{equation}
+Then for all integers $i,j\ge0$ with $i+j\le h$, putting $P$ over $A$ in $i$ blocks, $P$ over $B$ in $j$ blocks and Hadamard matrices of order $b$ in the others gives a maximal set of length $bh$ and deficit $id+je$.
+\end{proposition}
+\begin{proof}
+Suppose $y$ is a $\pm1$ row orthogonal to all rows. By Lemma~\ref{lem:columns} the columns $x_1,\dots,x_h$ of $X$ lie in $\mathcal V(P)$, so by~\eqref{eq:bilinear}, $\sum_k(Ax_k)\Tr T(Bx_k)>0$. On the other hand $H\Tr H=hI$ gives $XX\Tr=\frac1h\sum_i(Xw_i\Tr)(Xw_i\Tr)\Tr$, so
+\[
+ \sum_{k=1}^h(Ax_k)\Tr T(Bx_k)=\operatorname{tr}\bigl(A\Tr TB\,XX\Tr\bigr)=\frac1h\sum_{i=1}^h(AXw_i\Tr)\Tr T(BXw_i\Tr).
+\]
+In every block at least one factor vanishes: $AXw_i\Tr=0$ where $P$ over $A$ sits, $BXw_i\Tr=0$ where $P$ over $B$ sits, and $Xw_i\Tr=0$ in a full block. The sum is therefore zero, a contradiction.
+\end{proof}
+
+With $h=1$ the proposition says that $P$ over $A$ and $P$ over $B$ are themselves maximal. Condition~\eqref{eq:bilinear} is unchanged when $x$ is replaced by $-x$, so it suffices to check it on one vector from each pair $\pm x$. For example, a certificate at width $32$ has twelve common rows $P$, two rows $a_1,a_2$ in $A$ and one row $b_1$ in $B$ (deficits $18$ and $19$); on every $x\in\mathcal V(P)$ the numbers $(-11a_1+3a_2)\cdot x$ and $b_1\cdot x$ are nonzero and have the same sign. A single row of $A$ and a single row of $B$ need not have this property.
+
+\subsection{A two-block lift}\label{sec:lift}
+Let $h\ge2$ and put $s=(w_1+w_2)/2$ and $t=(w_1-w_2)/2$. Since $w_1\perp w_2$, the sets $S=\{k:w_{1k}=w_{2k}\}$ and $T=\{k:w_{1k}=-w_{2k}\}$ each have $h/2$ elements; $s$ equals $w_1$ on $S$ and vanishes on $T$, and $t$ equals $w_1$ on $T$ and vanishes on $S$. For $u,v\in\R^b$ define
+\[
+ \Phi(u,v)=u\otimes s+v\otimes t .
+\]
+Then $\Phi(u,v)\cdot\Phi(u',v')=\frac h2(u\cdot u'+v\cdot v')$, $\Phi$ maps $\R^{2b}$ onto the sum of blocks $1$ and $2$, and $\Phi(u,v)$ is a $\pm1$ row exactly when $u$ and $v$ are $\pm1$ rows.
+
+\begin{lemma}\label{lem:lift}
+Let $D$ be a maximal $\pm1$ array of width $2b$ and deficit $d$. Then $\Phi(D)$ in blocks $1,2$ and Hadamard matrices of order $b$ in blocks $3,\dots,h$ form a maximal set of length $bh$ and deficit $d$.
+\end{lemma}
+\begin{proof}
+A $\pm1$ row orthogonal to the full blocks lies in the sum of blocks $1$ and $2$, so it is $\Phi(u,v)$ with $u,v$ $\pm1$ rows. Orthogonality to $\Phi(D)$ means that $(u,v)$ is orthogonal to $D$, which is impossible.
+\end{proof}
+
+No Hadamard matrix of order $h/2$ is needed. The certificate of width $64$ and $43$ rows gives deficit $21$ at every length $32h$ with $h\ge2$.
+
+\begin{proposition}\label{prop:extra}
+Let $h\ge2$, let $P$ be an orthogonal $\pm1$ array of width $b$ and $D$ a maximal $\pm1$ array of width $2b$ and deficit $d$. Assume that
+\begin{enumerate}
+\item $D$ contains $(p,p)$ and $(p,-p)$ for every row $p$ of $P$;
+\item $C$, consisting of $P$ over further rows $A$, is an orthogonal $\pm1$ array of deficit $e$;
+\item $x\mapsto Ax$ is injective on $\mathcal V(P)$.
+\end{enumerate}
+Then for $0\le j\le h-2$, $\Phi(D)$ in blocks $1,2$, copies of $C$ in $j$ of the blocks $3,\dots,h$ and Hadamard matrices of order $b$ in the rest form a maximal set of deficit $d+je$.
+\end{proposition}
+\begin{proof}
+Suppose $y$ is a $\pm1$ row orthogonal to all rows. Since $\Phi(p,p)=p\otimes w_1$ and $\Phi(p,-p)=p\otimes w_2$, condition~1 gives $PXw_1\Tr=PXw_2\Tr=0$; the other blocks give $PXw_i\Tr=0$, so $PX=0$ and the columns $x_k$ of $X$ lie in $\mathcal V(P)$. For $i\ge3$, $AXw_i\Tr=0$, so every row of $AX$ lies in the span of $w_1,w_2$, that is, of $s,t$. Hence the vectors $A(w_{1k}x_k)$ take one value for $k\in S$ and one for $k\in T$. As $\mathcal V(P)=-\mathcal V(P)$, the vectors $w_{1k}x_k$ lie in $\mathcal V(P)$, and condition~3 makes them equal to some $u$ on $S$ and some $v$ on $T$. Then $y=\Phi(u,v)$ with $u,v$ $\pm1$ rows, and $(u,v)$ is orthogonal to $D$, a contradiction.
+\end{proof}
+
+\section{\texorpdfstring{Certificates and the proof of Theorems~\ref{thm:global} and~\ref{thm:window}}{Certificates and the proof of Theorems 1 and 3}}\label{sec:supplement}
+\sub{The certificates}
+The file \texttt{code/expanded.json} holds, for each width $b\in\{20,24,28,32,36,40\}$, a Hadamard matrix of order $b$ and a list of records, $73$ in all. Rows are stored as bit masks, bit $r$ set for a $-1$ in position $r$. Each record lists $P$ first.
+
+\begin{center}
+\begin{tabular}{lll}
+Record & Further data & Deficits supplied at slot count $h$\\\hline
+solo & rows $A$ ($P$ over $A$ maximal) & $id$, $0\le i\le h$\\
+pair & $A$, $B$ and $T$ of Proposition~\ref{prop:bilinear} & $id+je$, $i,j\ge0$, $i+j\le h$\\
+double & $D$ of width $2b$, encoded as pairs of masks & $d$, if $h\ge2$\\
+extra & $A$ and $D$ of Proposition~\ref{prop:extra} & $d+je$, $0\le j\le h-2$
+\end{tabular}
+\end{center}
+
+The numbers of records are $8$, $11$, $16$, $12$, $13$ and $13$ at widths $20$, $24$, $28$, $32$, $36$ and $40$. The verifier checks every row product exactly, the stated deficits, and the conditions of Lemma~\ref{lem:lift} and Propositions~\ref{prop:bilinear} and~\ref{prop:extra}. It enumerates $\mathcal V(P)$: the first two rows of every $P$ are the all-ones row and the row that is $-1$ on the first half and $+1$ on the second, which force every $x\in\mathcal V(P)$ to have exactly $b/4$ entries $-1$ in each half. It matches the two halves by their distances to the other rows of $P$, checks every candidate by exact row products, and keeps one vector from each pair $\pm x$. For a pair record it evaluates~\eqref{eq:bilinear} on this list with integer arithmetic. For a double or extra record, adding and subtracting the equations of the rows $(p,p)$ and $(p,-p)$ shows that both halves of a row orthogonal to $D$ lie in $\mathcal V(P)$; the verifier tests every such pair of halves, up to one global sign, and for an extra record checks injectivity on $\mathcal V(P)$ including both signs.
+
+\sub{Coverage and induction}
+For $b\in\{28,32,36,40\}$ let $M=16,19,21,23$ respectively, and let $S_b(h)$ be the set of deficits that the records supply at slot count $h$ according to the table. The verifier checks that
+\begin{equation}\label{eq:cover}
+ \{8,12\}\cup[14,Mh]\subseteq S_b(h)
+\end{equation}
+for $h\in\{1,2,4,5,6,7\}$, and that for every $14\le j<M$ there is a pair record with deficits $(j,j+1)$. The sets $S_b(h)$ are defined by the formulas in the table for every integer $h\ge1$, and $S_b(h-1)\subseteq S_b(h)$. A pair record $(j,j+1)$ used in all $h$ blocks, with $m$ copies of the array of deficit $j+1$, supplies $jh+m$ for $0\le m\le h$; so $[14h,Mh]\subseteq S_b(h)$. If~\eqref{eq:cover} holds at $h-1\ge7$, then $S_b(h)$ contains $[14,(h-1)M]$ and $[14h,Mh]$, and these intervals meet because $(h-1)M+1-14h=(h-1)(M-14)-13\ge1$ for $h\ge8$ and $M\ge16$. By induction~\eqref{eq:cover} holds for all $h\ge1$ except possibly $h=3$; this uses only the formulas, not a Hadamard matrix of order $h-1$. The exception is real but harmless: at $b=32$ and $h=3$ the formulas miss deficit $41$, and there is no Hadamard matrix of order $3$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:window}]
+Let $h$ be a Hadamard order; then $h\in\{1,2\}$ or $4\mid h$, so~\eqref{eq:cover} holds. Every element of $S_b(h)$ is the deficit of a maximal set of length $bh$, by Propositions~\ref{prop:bilinear} and~\ref{prop:extra}, Lemma~\ref{lem:lift} and the lemma of Bulutoglu and Kaziska, applied with a Hadamard matrix of order $h$. Deficit $0$ is that of the Kronecker product of Hadamard matrices of orders $b$ and $h$. Theorem~\ref{thm:forbidden} excludes the remaining deficits in $[1,13]$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:global}]
+Theorem~\ref{thm:forbidden} excludes deficits $1,\dots,7$ and $9,10,11,13$ at every length. Given $d\in\{8,12\}$ or $d\ge14$, take $b=32$ and $h=2^{k-5}$ with $k\ge5$ and $19h\ge d$; a Sylvester Hadamard matrix has order $h$, and Theorem~\ref{thm:window} gives a maximal set of length $2^k$ and deficit $d$.
+\end{proof}
+
+\begin{proposition}
+Let $h\ge2$ be a Hadamard order. The deficits at most $20$ of maximal sets of length $20h$, and the deficits at most $26$ of maximal sets of length $24h$, are exactly $0$, $8$, $12$ and the integers from $14$ to $20$, respectively $26$.
+\end{proposition}
+\begin{proof}
+The verifier checks coverage at $h=2$, and the supplied sets grow with $h$. Theorem~\ref{thm:forbidden} excludes the rest.
+\end{proof}
+
+\section{Short maximal extensions at deficits 9, 10, 11 and 13}\label{sec:sharp}
+At the lengths of Theorem~\ref{thm:window} the counts $1$, $2$, $3$ and $1$ of Corollary~\ref{cor:iterate} are attained by some extension. Deleting $1$, $2$ or $3$ rows from a maximal set of deficit $8$, or $1$ row from one of deficit $12$, gives a set of deficit $9$, $10$, $11$ or $13$ that becomes maximal again once the deleted rows are restored. This concerns the shortest maximal extension; a set of these deficits may also have longer extensions, and we do not bound them.
+
+\section{Verification}\label{sec:verify}
+The certificates and the verifier are in the release repository. \texttt{make verify} runs \texttt{code/check\_expanded.py}, which uses only the Python standard library and exact integer arithmetic, and compares its output with the pinned transcript \texttt{code/checks/expected.txt}. The original Node.js verifier \texttt{code/check-expanded.mjs} reads the same file and prints the same six lines (\texttt{make verify-node}). Both checks concern the finite data and the coverage arithmetic; the general arguments are the proofs above.
+
+\section*{Role of AI}
+AI assisted the derivations, the computer verification, the literature search and the exposition under the author's direction. Process-separated AI reviews checked the proofs and certificates; they are not independent expert peer review, and no independent human expert has examined the proofs. The release repository records the sources, the reviews and their dispositions.
+
+\setlength{\itemsep}{2pt}
+\begin{thebibliography}{99}
+\bibitem{beder} J.~H. Beder, Conjectures about Hadamard matrices, \emph{J. Statist. Plann. Inference} \textbf{72} (1998), 7--14. \href{https://doi.org/10.1016/S0378-3758(98)00020-2}{doi:10.1016/S0378-3758(98)00020-2}.
+\bibitem{bk} D.~A. Bulutoglu and D.~M. Kaziska, A counterexample to Beder's conjectures about Hadamard matrices, \emph{J. Statist. Plann. Inference} \textbf{139} (2009), 3381--3383. \href{https://doi.org/10.1016/j.jspi.2009.02.003}{doi:10.1016/j.jspi.2009.02.003}.
+\bibitem{splag} J.~H. Conway and N.~J.~A. Sloane, \emph{Sphere Packings, Lattices and Groups}, 3rd ed., Springer, New York, 1999, Chapter~16, pp.~406--420.
+\bibitem{cflw} R.~Craigen, G.~Faucher, R.~Low and T.~Wares, Circulant partial Hadamard matrices, \emph{Linear Algebra Appl.} \textbf{439} (2013), 3307--3317. \href{https://doi.org/10.1016/j.laa.2013.09.004}{doi:10.1016/j.laa.2013.09.004}.
+\bibitem{diakin} V.~Diakin, Three signed Hadamard blocks: exact extension maxima and structural rigidity of equivalence classes, \href{https://hexagonmath.org/abs/2612.00559}{hexagon:2612.00559v1} (2026).
+\bibitem{elkies} N.~D. Elkies, Lattices and codes with long shadows, \emph{Math. Res. Lett.} \textbf{2} (1995), 643--651. \href{https://doi.org/10.4310/MRL.1995.v2.n5.a9}{doi:10.4310/MRL.1995.v2.n5.a9}.
+\bibitem{kline23} J.~Kline, Partial Hadamard matrices with deficit near $n^{2/3}$, version 1.0.0 (2026). \href{https://doi.org/10.5281/zenodo.25221567}{doi:10.5281/zenodo.25221567}.
+\bibitem{kneser} M.~Kneser, Klassenzahlen definiter quadratischer Formen, \emph{Arch. Math.} \textbf{8} (1957), 241--250. \href{https://doi.org/10.1007/BF01898782}{doi:10.1007/BF01898782}.
+\bibitem{frames} J.~Mark, Completion and repair of Hadamard frames, GitHub repository \href{https://github.com/L-iet/HadamardCompletionTheory}{L-iet/HadamardCompletionTheory} (2026).
+\bibitem{verheidenthesis} E.~P. Verheiden, Jr., \emph{Arithmetical properties of combinatorial matrices}, PhD thesis, California Institute of Technology, 1978. \href{https://thesis.caltech.edu/2899/}{thesis.caltech.edu/2899}.
+\bibitem{verheiden78} E.~Verheiden, Integral and rational completions of combinatorial matrices, \emph{J. Combin. Theory Ser.~A} \textbf{25} (1978), 267--276. \href{https://doi.org/10.1016/0097-3165(78)90019-5}{doi:10.1016/0097-3165(78)90019-5}.
+
+\bibitem{verheiden79} E.~Verheiden, Integral and rational completions of combinatorial matrices~II, \emph{J. Combin. Theory Ser.~A} \textbf{27} (1979), 198--212. \href{https://doi.org/10.1016/0097-3165(79)90046-3}{doi:10.1016/0097-3165(79)90046-3}.
+
+\bibitem{verheiden80} E.~Verheiden, Integral and rational completions of Hadamard matrices, \emph{J. Combin. Theory Ser.~A} \textbf{29} (1980), 336--345. \href{https://doi.org/10.1016/0097-3165(80)90028-X}{doi:10.1016/0097-3165(80)90028-X}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,6 @@
+Width 20 passed 8 records and coverage up to 20
+Width 24 passed 11 records and coverage up to 26
+Width 28 passed 16 records and coverage up to 16h
+Width 32 passed 12 records and coverage up to 19h
+Width 36 passed 13 records and coverage up to 21h
+Width 40 passed 13 records and coverage up to 23h

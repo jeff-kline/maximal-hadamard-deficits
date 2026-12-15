@@ -1,0 +1,29 @@
+# Approved prose, 15 December 2026
+
+The author approved the title, the abstract and the README introduction below on 15 December 2026 ("1 agree. approved."), together with leaving the $E_8$ remark (reach item 3) out of this version and running the reviews as in-session fresh-context agents. Prose approval is separate from proof, priority and publication approval.
+
+## Title
+
+Which deficits occur for maximal partial Hadamard matrices?
+
+## Abstract (paper/main.tex)
+
+Beder asked which numbers of rows a maximal set of mutually orthogonal $\pm1$ rows of a given length can have; a set is maximal when no further $\pm1$ row is orthogonal to all of its rows. For a length $n$ divisible by four, call $n$ minus the number of rows the deficit. Hall showed that sets of deficit at most 4 extend to Hadamard matrices, Verheiden extended this to deficit 7 with the help of a computer search, and an example of Hall's is maximal with deficit 8. We show that, over all lengths, the positive deficits of maximal sets are exactly 8, 12 and every integer from 14 on, and that each of them occurs at every sufficiently large power of two. Beyond Verheiden's range, deficits 9, 10, 11 and 13 are excluded: at least 1, 2, 3 and 1 further rows can always be added. The proof puts the rows in a unimodular lattice whose characteristic vector forces every vector of norm one to be a $\pm1$ row. The lattice vectors orthogonal to the rows form a unimodular lattice whose rank is the deficit, and the classification of unimodular lattices of small rank gives it a vector of norm one at deficits up to 7 and at 9, 10, 11 and 13. This proves Verheiden's theorem without a computer search and turns his remark on integral completions at deficits 9, 10, 11 and 13 into a statement about $\pm1$ rows. For the other deficits we place maximal arrays in the blocks of a Kronecker product with a Hadamard matrix of order $h$: a bilinear test lets two maximal arrays share the blocks, and a two-block lift transfers an array of twice the width. Seventy-three finite certificates, checked by an exact program, supply the inputs. For every Hadamard order $h$, the deficits of maximal sets at lengths $28h$, $32h$, $36h$ and $40h$ that are at most $16h$, $19h$, $21h$ and $23h$, respectively, are exactly 0, 8, 12 and every integer from 14 to that bound. At a single length, Beder's question remains open in general.
+
+## README introduction
+
+Beder asked which numbers of rows a maximal set of mutually orthogonal $\pm1$ rows of a given length can have; a set is maximal when no further $\pm1$ row is orthogonal to all of its rows. For a length $n$ divisible by four, call $n$ minus the number of rows the deficit. Hall showed that sets of deficit at most 4 extend to Hadamard matrices, Verheiden extended this to deficit 7 with the help of a computer search, and an example of Hall's is maximal with deficit 8. We show that, over all lengths, the positive deficits of maximal sets are exactly 8, 12 and every integer from 14 on, and that each of them occurs at every sufficiently large power of two. Beyond Verheiden's range, deficits 9, 10, 11 and 13 are excluded: at least 1, 2, 3 and 1 further rows can always be added. The proof puts the rows in a unimodular lattice whose characteristic vector forces every vector of norm one to be a $\pm1$ row. The lattice vectors orthogonal to the rows form a unimodular lattice whose rank is the deficit, and the classification of unimodular lattices of small rank gives it a vector of norm one at deficits up to 7 and at 9, 10, 11 and 13. This proves Verheiden's theorem without a computer search and turns his remark on integral completions at deficits 9, 10, 11 and 13 into a statement about $\pm1$ rows. For the other deficits we place maximal arrays in the blocks of a Kronecker product with a Hadamard matrix of order $h$: a bilinear test lets two maximal arrays share the blocks, and a two-block lift transfers an array of twice the width. Seventy-three finite certificates, checked by an exact program, supply the inputs. For every Hadamard order $h$, the deficits of maximal sets at lengths $28h$, $32h$, $36h$ and $40h$ that are at most $16h$, $19h$, $21h$ and $23h$, respectively, are exactly 0, 8, 12 and every integer from 14 to that bound. At a single length, Beder's question remains open in general.
+
+## Approved later on 15 December 2026 (after reviews A–E)
+
+The author approved, in reply to the coordinator's summary ("1 approved; 2 approved; 3 ok"):
+
+1. Shortest-extension wording in the paper introduction and README *What is new*: "some sets of these deficits have a maximal extension with exactly 1, 2, 3 and 1 more rows" (replacing "the most that can be guaranteed"); Section 5 retitled "Short maximal extensions at deficits 9, 10, 11 and 13".
+2. Credit: "Theorem 2 for $d\le7$, applied repeatedly, is Verheiden's theorem"; Verheiden (1979) named as a source of the thesis sections, its full text not openly accessible at the time of writing.
+3. Induction inequality written as $(h-1)(M-14)-13\ge1$; the formulas' miss of deficit 41 at $h=3$, $b=32$ recorded.
+
+The request for the Verheiden 1979 and 1980 papers, Bulutoglu–Kaziska (2009) and Beder (1998) was not answered in that reply; P1 stays PARTIAL pending sources or explicit acceptance.
+
+## Approved after the claims audit (15 December 2026)
+
+The author answered "approved" to the two paragraphs shown verbatim: the Mark credit sentence in Section 1 (and its README form) and the sentence on sources not obtained (and its README form). The question whether the author will try to download the Verheiden 1979 and 1980 papers was not answered.
