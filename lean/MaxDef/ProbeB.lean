@@ -337,12 +337,202 @@ theorem go_sound (x : ℕ → ℤ) (hx : ∀ k, x k = 1 ∨ x k = -1)
       · have hlt : i < j := by omega
         simp [setp, hij, hpre i hlt]
 
-/-! ### The kernel computation -/
+/-! ### Splitting the search into chunks
 
-/-- The search succeeds: the one expensive kernel computation of this file. -/
-theorem go_check :
-    go 31 1 (upd 1 (colTab.getD 0 []) (initSt Q)) (setp (fun _ => 0) 0 1) = true := by
-  decide +kernel
+One kernel computation over the whole search tree exhausted the memory of the CI runner (the
+kernel caches every intermediate term).  The first six branching decisions are therefore taken in
+the statement: `descend` follows a path of signs and then continues with `go`, and each of the
+64 paths of length 6 is its own kernel computation (its own declaration, so its own cache). -/
+
+/-- Follow the signs of a path, then continue with `go`. -/
+def descend : List ℤ → ℕ → ℕ → List (ℤ × ℤ) → (ℕ → ℤ) → Bool
+  | [], n, j, sts, pre => go n j sts pre
+  | _ :: _, 0, _, _, _ => true
+  | s :: ss, n + 1, j, sts, pre =>
+    bad sts || descend ss n (j + 1) (upd s (colTab.getD j []) sts) (setp pre j s)
+
+/-- All sign paths of length `d`. -/
+def paths : ℕ → List (List ℤ)
+  | 0 => [[]]
+  | d + 1 => (paths d).map (List.cons 1) ++ (paths d).map (List.cons (-1))
+
+theorem go_of_paths : ∀ (d n j : ℕ) (sts : List (ℤ × ℤ)) (pre : ℕ → ℤ), d ≤ n →
+    (∀ p ∈ paths d, descend p n j sts pre = true) → go n j sts pre = true := by
+  intro d
+  induction d with
+  | zero =>
+    intro n j sts pre _ h
+    have h0 := h [] (by simp [paths])
+    simpa only [descend] using h0
+  | succ d ih =>
+    intro n j sts pre hd h
+    cases n with
+    | zero => omega
+    | succ n =>
+      by_cases hb : bad sts = true
+      · simp only [go, hb, Bool.true_or]
+      · have hb' : bad sts = false := by simpa using hb
+        simp only [go, hb', Bool.false_or, Bool.and_eq_true]
+        constructor
+        · refine ih n (j + 1) _ _ (by omega) ?_
+          intro p hp
+          have h1 := h (1 :: p) (by
+            simp only [paths, List.mem_append, List.mem_map]
+            exact Or.inl ⟨p, hp, rfl⟩)
+          simpa only [descend, hb', Bool.false_or] using h1
+        · refine ih n (j + 1) _ _ (by omega) ?_
+          intro p hp
+          have h1 := h (-1 :: p) (by
+            simp only [paths, List.mem_append, List.mem_map]
+            exact Or.inr ⟨p, hp, rfl⟩)
+          simpa only [descend, hb', Bool.false_or] using h1
+
+/-- The starting state: first sign fixed to `1`. -/
+def S0 : List (ℤ × ℤ) := upd 1 (colTab.getD 0 []) (initSt Q)
+
+/-- The starting prefix. -/
+def P0 : ℕ → ℤ := setp (fun _ => 0) 0 1
+
+/-! ### The kernel computations (one declaration per chunk) -/
+
+theorem c0 : descend [1, 1, 1, 1, 1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c1 : descend [1, 1, 1, 1, 1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c2 : descend [1, 1, 1, 1, -1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c3 : descend [1, 1, 1, 1, -1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c4 : descend [1, 1, 1, -1, 1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c5 : descend [1, 1, 1, -1, 1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c6 : descend [1, 1, 1, -1, -1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c7 : descend [1, 1, 1, -1, -1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c8 : descend [1, 1, -1, 1, 1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c9 : descend [1, 1, -1, 1, 1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c10 : descend [1, 1, -1, 1, -1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c11 : descend [1, 1, -1, 1, -1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c12 : descend [1, 1, -1, -1, 1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c13 : descend [1, 1, -1, -1, 1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c14 : descend [1, 1, -1, -1, -1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c15 : descend [1, 1, -1, -1, -1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c16 : descend [1, -1, 1, 1, 1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c17 : descend [1, -1, 1, 1, 1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c18 : descend [1, -1, 1, 1, -1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c19 : descend [1, -1, 1, 1, -1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c20 : descend [1, -1, 1, -1, 1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c21 : descend [1, -1, 1, -1, 1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c22 : descend [1, -1, 1, -1, -1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c23 : descend [1, -1, 1, -1, -1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c24 : descend [1, -1, -1, 1, 1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c25 : descend [1, -1, -1, 1, 1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c26 : descend [1, -1, -1, 1, -1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c27 : descend [1, -1, -1, 1, -1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c28 : descend [1, -1, -1, -1, 1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c29 : descend [1, -1, -1, -1, 1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c30 : descend [1, -1, -1, -1, -1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c31 : descend [1, -1, -1, -1, -1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c32 : descend [-1, 1, 1, 1, 1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c33 : descend [-1, 1, 1, 1, 1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c34 : descend [-1, 1, 1, 1, -1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c35 : descend [-1, 1, 1, 1, -1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c36 : descend [-1, 1, 1, -1, 1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c37 : descend [-1, 1, 1, -1, 1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c38 : descend [-1, 1, 1, -1, -1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c39 : descend [-1, 1, 1, -1, -1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c40 : descend [-1, 1, -1, 1, 1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c41 : descend [-1, 1, -1, 1, 1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c42 : descend [-1, 1, -1, 1, -1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c43 : descend [-1, 1, -1, 1, -1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c44 : descend [-1, 1, -1, -1, 1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c45 : descend [-1, 1, -1, -1, 1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c46 : descend [-1, 1, -1, -1, -1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c47 : descend [-1, 1, -1, -1, -1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c48 : descend [-1, -1, 1, 1, 1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c49 : descend [-1, -1, 1, 1, 1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c50 : descend [-1, -1, 1, 1, -1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c51 : descend [-1, -1, 1, 1, -1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c52 : descend [-1, -1, 1, -1, 1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c53 : descend [-1, -1, 1, -1, 1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c54 : descend [-1, -1, 1, -1, -1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c55 : descend [-1, -1, 1, -1, -1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c56 : descend [-1, -1, -1, 1, 1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c57 : descend [-1, -1, -1, 1, 1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c58 : descend [-1, -1, -1, 1, -1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c59 : descend [-1, -1, -1, 1, -1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c60 : descend [-1, -1, -1, -1, 1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c61 : descend [-1, -1, -1, -1, 1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c62 : descend [-1, -1, -1, -1, -1, 1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem c63 : descend [-1, -1, -1, -1, -1, -1] 31 1 S0 P0 = true := by decide +kernel
+
+theorem paths6 : paths 6 = [[1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, -1], [1, 1, 1, 1, -1, 1], [1, 1, 1, 1, -1, -1], [1, 1, 1, -1, 1, 1], [1, 1, 1, -1, 1, -1], [1, 1, 1, -1, -1, 1], [1, 1, 1, -1, -1, -1], [1, 1, -1, 1, 1, 1], [1, 1, -1, 1, 1, -1], [1, 1, -1, 1, -1, 1], [1, 1, -1, 1, -1, -1], [1, 1, -1, -1, 1, 1], [1, 1, -1, -1, 1, -1], [1, 1, -1, -1, -1, 1], [1, 1, -1, -1, -1, -1], [1, -1, 1, 1, 1, 1], [1, -1, 1, 1, 1, -1], [1, -1, 1, 1, -1, 1], [1, -1, 1, 1, -1, -1], [1, -1, 1, -1, 1, 1], [1, -1, 1, -1, 1, -1], [1, -1, 1, -1, -1, 1], [1, -1, 1, -1, -1, -1], [1, -1, -1, 1, 1, 1], [1, -1, -1, 1, 1, -1], [1, -1, -1, 1, -1, 1], [1, -1, -1, 1, -1, -1], [1, -1, -1, -1, 1, 1], [1, -1, -1, -1, 1, -1], [1, -1, -1, -1, -1, 1], [1, -1, -1, -1, -1, -1], [-1, 1, 1, 1, 1, 1], [-1, 1, 1, 1, 1, -1], [-1, 1, 1, 1, -1, 1], [-1, 1, 1, 1, -1, -1], [-1, 1, 1, -1, 1, 1], [-1, 1, 1, -1, 1, -1], [-1, 1, 1, -1, -1, 1], [-1, 1, 1, -1, -1, -1], [-1, 1, -1, 1, 1, 1], [-1, 1, -1, 1, 1, -1], [-1, 1, -1, 1, -1, 1], [-1, 1, -1, 1, -1, -1], [-1, 1, -1, -1, 1, 1], [-1, 1, -1, -1, 1, -1], [-1, 1, -1, -1, -1, 1], [-1, 1, -1, -1, -1, -1], [-1, -1, 1, 1, 1, 1], [-1, -1, 1, 1, 1, -1], [-1, -1, 1, 1, -1, 1], [-1, -1, 1, 1, -1, -1], [-1, -1, 1, -1, 1, 1], [-1, -1, 1, -1, 1, -1], [-1, -1, 1, -1, -1, 1], [-1, -1, 1, -1, -1, -1], [-1, -1, -1, 1, 1, 1], [-1, -1, -1, 1, 1, -1], [-1, -1, -1, 1, -1, 1], [-1, -1, -1, 1, -1, -1], [-1, -1, -1, -1, 1, 1], [-1, -1, -1, -1, 1, -1], [-1, -1, -1, -1, -1, 1], [-1, -1, -1, -1, -1, -1]] := by decide +kernel
+
+/-- The search succeeds. -/
+theorem go_check : go 31 1 S0 P0 = true := by
+  refine go_of_paths 6 31 1 _ _ (by norm_num) ?_
+  rw [paths6]
+  simp only [List.forall_mem_cons]
+  first
+    | exact ⟨c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15, c16, c17, c18, c19, c20, c21, c22, c23, c24, c25, c26, c27, c28, c29, c30, c31, c32, c33, c34, c35, c36, c37, c38, c39, c40, c41, c42, c43, c44, c45, c46, c47, c48, c49, c50, c51, c52, c53, c54, c55, c56, c57, c58, c59, c60, c61, c62, c63, by simp⟩
+    | exact ⟨c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15, c16, c17, c18, c19, c20, c21, c22, c23, c24, c25, c26, c27, c28, c29, c30, c31, c32, c33, c34, c35, c36, c37, c38, c39, c40, c41, c42, c43, c44, c45, c46, c47, c48, c49, c50, c51, c52, c53, c54, c55, c56, c57, c58, c59, c60, c61, c62, c63⟩
 
 /-! ### Completeness of `V(P)` -/
 

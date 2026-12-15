@@ -31,22 +31,22 @@ jobs:
       - name: Build Basic
         working-directory: lean
         run: time lake build MaxDef.Basic
-      - name: Build probe A (kernel feasibility, width 32)
-        timeout-minutes: 12
-        continue-on-error: true
-        working-directory: lean
-        run: time lake build MaxDef.Probe
-      - name: Build probe B (kernel feasibility, width 32)
-        timeout-minutes: 8
-        continue-on-error: true
-        working-directory: lean
-        run: time lake build MaxDef.ProbeB
       - name: Build MaxDef
         working-directory: lean
         run: time lake build MaxDef
       - name: Print axioms
         working-directory: lean
         run: lake env lean MaxDefAudit.lean | tee axioms.txt
+      - name: Build probe A (kernel feasibility, width 32)
+        timeout-minutes: 11
+        continue-on-error: true
+        working-directory: lean
+        run: time lake build MaxDef.Probe
+      - name: Build probe B (kernel feasibility, width 32)
+        timeout-minutes: 7
+        continue-on-error: true
+        working-directory: lean
+        run: time lake build MaxDef.ProbeB
       - name: Print probe axioms
         continue-on-error: true
         working-directory: lean
