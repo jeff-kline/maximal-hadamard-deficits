@@ -28,3 +28,7 @@ Commit `123a8f9` changes the paper and README (Verheiden credit, revised abstrac
 ## Rerun at 49ba0e3
 
 Commit `49ba0e3` adds Table 1 to the paper and its copy to the README, so the reading copy changed (now 9 pages). From two clean `git archive 49ba0e3` extractions: `make -s verify`, with the project venv as `PYTHON` and Node.js absent from `PATH`, prints `Verification transcript MATCH`; `make -s verify-node` with an explicitly given Node.js v24 prints `Node transcript MATCH`; `make -s paper` in each extraction gives SHA-256 `bbe4fdd5d136442294f2bffc6737bd8574fc56c3751e967f562ff10e2844b959`, equal to the committed PDF and the hash in `VERIFICATION.md`; all 37 entries of `MANIFEST.sha256` check.
+
+## Rerun at 051cfe7
+
+Commit `051cfe7` rewords the certificate-count sentence in the paper and README, so the reading copy changed. From two clean `git archive 051cfe7` extractions: `make -s verify` (project venv as `PYTHON`, Node.js absent from `PATH`) prints `Verification transcript MATCH`; `make -s verify-node` with an explicitly given Node.js v24 prints `Node transcript MATCH`; `make -s paper` in each extraction gives SHA-256 `58d5ada0474d6374d2026e3fb94bd49d0c54bd75cbd44ea431bedf8740514cb1`, equal to the committed PDF and the hash in `VERIFICATION.md`; all 37 entries of `MANIFEST.sha256` check.
