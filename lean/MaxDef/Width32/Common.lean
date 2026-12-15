@@ -482,3 +482,4 @@ theorem Vset_valid_of (nR : ℕ) (mp : List ℕ) (V : List ℕ)
   exact h v hv
 
 end MaxDef.W32
+-- round 3 probe: all five width-32 arrays
