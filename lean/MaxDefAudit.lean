@@ -12,3 +12,6 @@ import MaxDef
 #print axioms MaxDef.window32
 #print axioms MaxDef.global_exists
 #print axioms MaxDef.global
+#print axioms MaxDef.W32.go_sound
+#print axioms MaxDef.W32.complete_of_go
+#print axioms MaxDef.W32.Vset_valid_of

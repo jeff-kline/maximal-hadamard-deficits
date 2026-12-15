@@ -36,8 +36,9 @@ theorem global_exists (d : ℕ) (hd : d = 8 ∨ d = 12 ∨ 14 ≤ d) :
     ∃ K : ℕ, ∀ k : ℕ, K ≤ k → DeficitOccurs (2 ^ k) d := by
   sorry
 
-/-- Paper Theorem 1: the positive deficits of maximal partial Hadamard matrices are exactly
-`8`, `12` and every integer `≥ 14`. -/
+/-- The first sentence of paper Theorem 1: the positive deficits of maximal partial Hadamard
+matrices are exactly `8`, `12` and every integer `≥ 14`.  The second sentence of Theorem 1 is
+`global_exists`. -/
 theorem global (hK : ∀ r ∈ forbiddenSet, KneserNormOne r) (d : ℕ) (hd : 0 < d) :
     (∃ n : ℕ, DeficitOccurs n d) ↔ (d = 8 ∨ d = 12 ∨ 14 ≤ d) := by
   sorry

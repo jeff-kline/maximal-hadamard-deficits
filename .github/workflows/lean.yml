@@ -55,6 +55,10 @@ jobs:
     if: contains(github.event.head_commit.message, '[probe]')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        p: [0, 1, 2, 3, 4]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -64,6 +68,13 @@ jobs:
           lake-package-directory: lean
           build: false
           use-github-cache: false
-      - name: Build probe (kernel speed test)
+      - name: Build the width-32 module for one array
         working-directory: lean
-        run: time lake build MaxDef.Probe.Fast
+        run: time lake build MaxDef.Width32.P${{ matrix.p }}
+      - name: Print axioms of the width-32 declarations
+        working-directory: lean
+        run: |
+          p=${{ matrix.p }}
+          printf 'import MaxDef.Width32.P%s\n#print axioms MaxDef.W32.P%s.vP_complete\n#print axioms MaxDef.W32.P%s.Vset_valid\n#print axioms MaxDef.W32.P%s.search\n' $p $p $p $p > AuditW32.lean
+          lake env lean AuditW32.lean | tee axioms-w32.txt
+          if grep -E 'sorryAx|Lean.ofReduceBool|trustCompiler' axioms-w32.txt; then exit 1; fi

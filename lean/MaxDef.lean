@@ -13,4 +13,5 @@ import MaxDef.Lattice.Basis
 import MaxDef.Lattice.KLat
 import MaxDef.Lattice.KGram
 import MaxDef.Lattice.Forbidden
+import MaxDef.Width32.Common
 import MaxDef.Theorems
