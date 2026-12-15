@@ -11,6 +11,8 @@ For a nondegenerate symmetric `ℚ`-bilinear form `B` on a `ℚ`-vector space `M
 open LinearMap (BilinForm)
 open Module
 
+set_option maxHeartbeats 1600000
+
 namespace MaxDef.Lattice
 
 section
