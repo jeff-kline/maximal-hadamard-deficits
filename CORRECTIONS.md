@@ -6,4 +6,4 @@ After publication, report a correction through the repository issue tracker and 
 
 ## Versions
 
-- 1.0.0: local release candidate (15 December 2026); not yet tagged or archived.
+- 1.0.0: release candidate (15 December 2026); not yet tagged or archived.

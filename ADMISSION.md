@@ -1,6 +1,6 @@
 # Release record
 
-**Current verdict: not yet admitted.** Version 1.0.0 is a local release candidate (15 December 2026). Jeffery Kline. Admission is a release decision, not peer review or a certificate of correctness. Independent human expert review remains outstanding.
+**Current verdict: not yet admitted.** Version 1.0.0 is a release candidate (15 December 2026). Jeffery Kline. Admission is a release decision, not peer review or a certificate of correctness. Independent human expert review remains outstanding.
 
 December 15, 2026. This is the record for version 1.0.0 of *Which deficits occur for maximal partial Hadamard matrices?*, a sequel to *Partial Hadamard matrices with deficit near* $n^{2/3}$ (doi:10.5281/zenodo.25221567). The author approved the title, abstract and README introduction on 15 December 2026 ([approved text](audit/approved-prose-2026-12-15.md)). Jeffery Kline's [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) governs the release decision.
 
@@ -14,4 +14,4 @@ Obstacle: the passage from an integral completion to $\pm1$ rows. Verheiden's th
 
 Reach: Theorem 2 answers Verheiden's 1980 question at deficits 9, 10 and 11, gives the $\pm1$ form of his remark (1979, p. 205) on deficits 9, 10, 11 and 13, and reproves his seven-row theorem (already proved without a computer in 1980, Theorem 3.2). The author chose to leave out a remark on deficit 8 and $E_8$.
 
-The repository is a private GitHub repository, `jeff-kline/maximal-hadamard-deficits`, created and pushed with the author's approval on 15 December 2026 ("2 > approved"). No public visibility, tag, release, DOI, archive deposit or website change has been made or authorized.
+The repository is a public GitHub repository, `jeff-kline/maximal-hadamard-deficits`, controlled by the author. It was created private and pushed with the author's approval on 15 December 2026 ("2 > approved"), and made public with the author's approval the same day ("make deficits paper public"), after the pre-publication rescan. GitHub About line and topics as approved in `audit/approved-prose-2026-12-15.md`. No tag, release, DOI, archive deposit or website change has been made or authorized.

@@ -1,6 +1,6 @@
 # Release plan: maximal-hadamard-deficits, version 1.0.0
 
-State: CANDIDATE (15 December 2026), commit 0d23008, pushed to the private GitHub repository jeff-kline/maximal-hadamard-deficits with the author's approval. P1 PARTIAL accepted by the author; pre-publication rescan clean (15 December 2026). Earlier: DRAFT (15 December 2026). Prose approved by the author (audit/approved-prose-2026-12-15.md), including the revised abstract after the Verheiden papers were read; reviews A–H returned (no error; fixes applied). The current gate record is `ADMISSION.md`; this plan is kept as the working record.
+State: CANDIDATE (15 December 2026), pushed to the GitHub repository jeff-kline/maximal-hadamard-deficits with the author's approval, private at first and public from 15 December 2026. P1 PARTIAL accepted by the author; pre-publication rescan clean (15 December 2026). Earlier: DRAFT (15 December 2026). Prose approved by the author (audit/approved-prose-2026-12-15.md), including the revised abstract after the Verheiden papers were read; reviews A–H returned (no error; fixes applied). The current gate record is `ADMISSION.md`; this plan is kept as the working record.
 
 Standard: Jeff Kline, *A Public Standard for This Work*, version 0.4 (read 15 December 2026).
 Predecessor (presentation model only): partial-hadamard-two-thirds v1.0.0, doi:10.5281/zenodo.25221567.
