@@ -14,4 +14,15 @@ import MaxDef.Lattice.KLat
 import MaxDef.Lattice.KGram
 import MaxDef.Lattice.Forbidden
 import MaxDef.Width32.Common
+import MaxDef.Mix.Had
+import MaxDef.Mix.Family
+import MaxDef.Mix.Cols
+import MaxDef.Mix.Lift
+import MaxDef.Mix.Pair
+import MaxDef.Mix.Double
+import MaxDef.Width32.Cover
+import MaxDef.Width32.Link
+import MaxDef.Width32.Basis
+import MaxDef.Width32.Recs
+import MaxDef.Width32.Window
 import MaxDef.Theorems
