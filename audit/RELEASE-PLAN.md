@@ -1,6 +1,6 @@
 # Release plan: maximal-hadamard-deficits, version 1.0.0
 
-State: CANDIDATE, local (15 December 2026); P1 PARTIAL pending sources or the author's acceptance. Earlier: DRAFT (15 December 2026). Prose approved by the author (audit/approved-prose-2026-12-15.md); reviews A–E returned (no errors); cold claims audit running; nothing frozen, nothing committed as a candidate.
+State: CANDIDATE (15 December 2026), commit 0d23008, pushed to the private GitHub repository jeff-kline/maximal-hadamard-deficits with the author's approval. P1 PARTIAL accepted by the author; pre-publication rescan clean (15 December 2026). Earlier: DRAFT (15 December 2026). Prose approved by the author (audit/approved-prose-2026-12-15.md), including the revised abstract after the Verheiden papers were read; reviews A–H returned (no error; fixes applied). The current gate record is `ADMISSION.md`; this plan is kept as the working record.
 
 Standard: Jeff Kline, *A Public Standard for This Work*, version 0.4 (read 15 December 2026).
 Predecessor (presentation model only): partial-hadamard-two-thirds v1.0.0, doi:10.5281/zenodo.25221567.
@@ -10,9 +10,9 @@ Inputs: `audit/inputs/` (copies of SRC files; hashes in `audit/inputs/SHA256SUMS
 
 | Gate | Status | Open items |
 |---|---|---|
-| P1 prior work and credit | OPEN | 1980 Verheiden article unread (access); Beder and Bulutoglu–Kaziska full texts unread (previews only); Kneser 1957 unread; SPLAG Ch. 16 edition and table not checked; Hall 1977 not read (known through Verheiden's thesis); priority review D and known-arrays review E pending |
-| A1 claim and artifact consistency | OPEN | prose checkpoint; paper body; claims audit after assembly |
-| R1 release and stewardship | OPEN | Makefile, VERIFICATION, CFF, CORRECTIONS, ADMISSION, manifest, clean extraction |
+| P1 prior work and credit | PARTIAL, accepted | Verheiden 1978, 1979 and 1980 read and credited (audit/PRIOR-ART.md, audit/claims-verheiden.md). Still unread: Beder and Bulutoglu–Kaziska (previews only), Kneser 1957, Goldberger–Strassler, Manjhi; accepted by the author 15 December 2026. Rescan clean 15 December 2026 (audit/search/rescan-2026-12-15.tsv); repeat if the tag is later than 22 December 2026. |
+| A1 claim and artifact consistency | PASS (candidate) | prose approved; reviews A–H done and dispositions recorded in audit/LEDGER.md |
+| R1 release and stewardship | PENDING | reproduction from clean extractions passes (audit/reproduction.md); public visibility, tag, archive and DOI not yet authorized |
 
 ## Roles (model and effort as actually used)
 
@@ -26,6 +26,7 @@ Inputs: `audit/inputs/` (copies of SRC files; hashes in `audit/inputs/SHA256SUMS
 | C. Certificate reproduction | Claude Sonnet (in-session agent) | medium | done: 73/73 reproduced (audit/certificates.md) |
 | D. Priority search | Claude Sonnet (in-session agent) | medium | done: P1 PARTIAL recommended (audit/priority.md) |
 | E. Known arrays | Claude Sonnet (in-session agent) | medium | done: no conflict (audit/known-arrays.md) |
+| H. Verheiden credit check | Claude Sonnet (in-session agent, fresh context, with the three JCTA PDFs) | medium | done: mostly supported, six wording fixes applied (audit/claims-verheiden.md) |
 
 ## Obstacle
 
@@ -46,7 +47,7 @@ Mechanism: the characteristic vector $ne_1$ and the vectors $\tfrac n2(e_j-e_1)$
 | 2026-12-15 | Verheiden thesis, thesis.caltech.edu/2899/01/Verheiden_ep_1978.pdf | direct download | 200, 48-page scan, no text layer; read visually by the coordinator: PDF pp. 1–37 and 44–48 (printed pp. i–33, 41–45); PDF pp. 38–43 (appendix tables, printed pp. 35–40) not inspected |
 | 2026-12-15 | Elkies 1995, MRL 2 643–651 (intlpress archive PDF) | direct download | 200; pp. 643–646 read from the text layer |
 | 2026-12-15 | Verheiden 1980, doi:10.1016/0097-3165(80)90028-X | Crossref metadata | title *Integral and rational completions of Hadamard matrices*, JCTA 29(3) 336–345; Elsevier open-archive user license listed |
-| 2026-12-15 | Verheiden 1980 | publisher text-mining link from Crossref (api.elsevier.com, text/plain) | HTTP 400, needs an API key; full text NOT READ |
+| 2026-12-15 | Verheiden 1980 | publisher text-mining link from Crossref (api.elsevier.com, text/plain) | HTTP 400, needs an API key; full text not read by this route (later read from the author-supplied PDF, 15 December 2026) |
 | 2026-12-15 | Kneser 1957 | Crossref | Arch. Math. 8 241–250, doi:10.1007/BF01898782; full text not read |
 
 Preflight (per the handoff) reported HTTP 403 on a direct ScienceDirect PDF request for the 1980 article. A browser-identified retry was not made.
