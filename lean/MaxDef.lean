@@ -8,4 +8,5 @@ import MaxDef.Lattice.Ambient3
 import MaxDef.Lattice.Gen
 import MaxDef.Lattice.UFacts
 import MaxDef.Lattice.LLat
+import MaxDef.Lattice.MLat
 import MaxDef.Theorems

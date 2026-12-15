@@ -78,7 +78,8 @@ theorem charOn_span (c : Fin n → ℚ) (S : Set (Fin n → ℚ))
     obtain ⟨t, ht⟩ := Int.even_mul_pred_self r
     have ht' : (r : ℚ) * ((r : ℚ) - 1) = t + t := by exact_mod_cast ht
     refine ⟨r * m - z * t, ?_⟩
-    simp only [map_zsmul, LinearMap.smul_apply, zsmul_eq_mul]
+    simp only [map_zsmul, LinearMap.smul_apply]
+    simp only [zsmul_eq_mul]
     push_cast
     linear_combination (r : ℚ) * hm + ((r : ℚ) - (r : ℚ) ^ 2) * hz - (z : ℚ) * ht'
 
