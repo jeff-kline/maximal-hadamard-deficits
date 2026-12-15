@@ -37,16 +37,16 @@ jobs:
       - name: Print axioms
         working-directory: lean
         run: lake env lean MaxDefAudit.lean | tee axioms.txt
-      - name: Build probe A (kernel feasibility, width 32)
-        timeout-minutes: 11
+      - name: Build probe data and soundness (no kernel search)
+        timeout-minutes: 5
+        continue-on-error: true
+        working-directory: lean
+        run: time lake build MaxDef.Probe.Data
+      - name: Build probe chunks and final theorem (kernel search)
+        timeout-minutes: 18
         continue-on-error: true
         working-directory: lean
         run: time lake build MaxDef.Probe
-      - name: Build probe B (kernel feasibility, width 32)
-        timeout-minutes: 7
-        continue-on-error: true
-        working-directory: lean
-        run: time lake build MaxDef.ProbeB
       - name: Print probe axioms
         continue-on-error: true
         working-directory: lean
