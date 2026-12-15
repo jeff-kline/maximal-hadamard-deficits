@@ -79,14 +79,15 @@ theorem Phi_dot (hs : IsSignMat H) (u v u' v' : Fin 32 → ℤ) :
         = u r * u' r * (sH H i0 i1 k * sH H i0 i1 k)
           + v r * v' r * (tH H i0 i1 k * tH H i0 i1 k) := by
       intro k
-      have h0 := (st_facts hs k).1
+      have h0 := (st_facts (i0 := i0) (i1 := i1) hs k).1
       simp only [Phi]
       linear_combination (u r * v' r + v r * u' r) * h0
     rw [Finset.sum_congr rfl fun k _ => hp k, Finset.sum_add_distrib, ← Finset.mul_sum,
       ← Finset.mul_sum]
   rw [Finset.sum_congr rfl fun r _ => hr r, Finset.sum_add_distrib]
-  simp only [dotProduct, Finset.mul_sum]
-  congr 1 <;> exact Finset.sum_congr rfl fun r _ => by ring
+  rw [← Finset.sum_mul, ← Finset.sum_mul]
+  simp only [dotProduct]
+  ring
 
 theorem Phi_full (hs : IsSignMat H) (hH : H * Hᵀ = (h : ℤ) • (1 : Matrix (Fin h) (Fin h) ℤ))
     (i : Fin h) (hi0 : i ≠ i0) (hi1 : i ≠ i1) (u v c : Fin 32 → ℤ) :
@@ -101,7 +102,7 @@ theorem Phi_full (hs : IsSignMat H) (hH : H * Hᵀ = (h : ℤ) • (1 : Matrix (
       have : ∑ k, 2 * (sH H i0 i1 k * H i k) = ∑ k, H i0 k * H i k + ∑ k, H i1 k * H i k := by
         rw [← Finset.sum_add_distrib]
         exact Finset.sum_congr rfl fun k _ => by
-          linear_combination (H i k) * (st_facts hs k).2.1
+          linear_combination (H i k) * (st_facts (i0 := i0) (i1 := i1) hs k).2.1
       rw [this, e0, e1] <;> norm_num
     omega
   have hT : ∑ k, tH H i0 i1 k * H i k = 0 := by
@@ -110,7 +111,7 @@ theorem Phi_full (hs : IsSignMat H) (hH : H * Hᵀ = (h : ℤ) • (1 : Matrix (
       have : ∑ k, 2 * (tH H i0 i1 k * H i k) = ∑ k, H i0 k * H i k - ∑ k, H i1 k * H i k := by
         rw [← Finset.sum_sub_distrib]
         exact Finset.sum_congr rfl fun k _ => by
-          linear_combination (H i k) * (st_facts hs k).2.2.1
+          linear_combination (H i k) * (st_facts (i0 := i0) (i1 := i1) hs k).2.2.1
       rw [this, e0, e1] <;> norm_num
     omega
   rw [Fintype.sum_prod_type]
@@ -223,12 +224,12 @@ theorem decomp (hpos : 0 < h) (hs : IsSignMat H)
       have p1 : H i0 k * H i1 k = -1 := by
         rcases hs i0 k with a | a <;> rcases hs i1 k with b | b <;>
           first
-          | exact absurd (by rw [a, b]) e
+          | (exfalso; apply e; rw [a, b]; done)
           | (rw [a, b] <;> norm_num)
       have p0 : H i0 k1 * H i1 k1 = -1 := by
         rcases hs i0 k1 with a | a <;> rcases hs i1 k1 with b | b <;>
           first
-          | exact absurd (by rw [a, b]) hk1
+          | (exfalso; apply hk1; rw [a, b]; done)
           | (rw [a, b] <;> norm_num)
       have a1 := key r k
       have a0 := key r k1

@@ -67,7 +67,9 @@ theorem sum_delta (h I J d e : ℕ) (hIJ : I + J ≤ h) :
     (fun i => if i < I then d else if i < I + J then e else 0) h]
   have h1 : ∑ i ∈ Finset.range (I + J), (if i < I then d else if i < I + J then e else 0)
       = ∑ i ∈ Finset.range h, (if i < I then d else if i < I + J then e else 0) :=
-    Finset.sum_subset (Finset.range_subset.mpr hIJ) (fun i hi hni => by
+    Finset.sum_subset (fun i hi => by
+      simp only [Finset.mem_range] at hi ⊢
+      omega) (fun i hi hni => by
       simp only [Finset.mem_range] at hi hni
       rw [if_neg (by omega), if_neg (by omega)])
   rw [← h1, ← sum_range_two I d e J]
