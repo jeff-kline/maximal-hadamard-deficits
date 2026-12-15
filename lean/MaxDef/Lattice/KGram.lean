@@ -31,7 +31,12 @@ variable {d : ℕ} (k : Fin d → Fin n → ℚ) (G : Matrix (Fin d) (Fin d) ℤ
 include hG in
 theorem quad (v : Fin d → ℚ) :
     Bn n (xv k v) (xv k v) = v ⬝ᵥ ((G.map (Int.cast : ℤ → ℚ)) *ᵥ v) := by
-  simp only [xv, Bn_sum_left, Bn_sum_right, Bn_smul_left, Bn_smul_right, hG]
+  have h1 : ∀ w, Bn n (xv k v) w = ∑ i, v i * Bn n (k i) w := fun w => by
+    simp only [xv, Bn_sum_left, Bn_smul_left]
+  have h2 : ∀ i, Bn n (k i) (xv k v) = ∑ j, v j * (G i j : ℚ) := fun i => by
+    simp only [xv, Bn_sum_right, Bn_smul_right, hG]
+  rw [h1]
+  simp only [h2]
   simp only [dotProduct, Matrix.mulVec, Matrix.map_apply]
   refine Finset.sum_congr rfl fun i _ => ?_
   congr 1
@@ -45,7 +50,7 @@ include hG in
 theorem quad_pos (hpos : 0 < n) (hk : LinearIndependent ℚ k) (v : Fin d → ℤ) (hv : v ≠ 0) :
     0 < v ⬝ᵥ (G *ᵥ v) := by
   have hv' : (fun i => (v i : ℚ)) ≠ 0 := fun h =>
-    hv (funext fun i => by exact_mod_cast congrFun h i)
+    hv (funext fun i => by simpa using congrFun h i)
   have hx : xv k (fun i => (v i : ℚ)) ≠ 0 := fun h => hv' (xv_eq_zero k hk _ h)
   have h1 := Bn_self_pos hpos _ hx
   rw [quad k G hG] at h1
@@ -135,7 +140,13 @@ theorem xv_mem (j : Fin d) (c : Fin d → ℚ)
     exact hdual l
   have e : μ = (μ - ∑ a, z a • rowQ A a) + ∑ a, z a • rowQ A a := by abel
   have h1 : Bn n (xv k c) (∑ l, w l • k l) = w j := by
-    simp [Bn_sum_right, hcomm]
+    rw [Bn_sum_right]
+    have hl : ∀ l, Bn n (xv k c) (w l • k l) = if l = j then (w l : ℚ) else 0 := by
+      intro l
+      rw [map_zsmul, hcomm]
+      split_ifs <;> simp
+    simp only [hl]
+    simp
   have h2 : Bn n (xv k c) (∑ a, z a • rowQ A a) = 0 := by
     simp only [Bn_sum_right, map_zsmul, hperp, smul_zero, Finset.sum_const_zero]
   rw [e, Bn_add_right, ← hw, h1, h2, add_zero]
@@ -172,8 +183,7 @@ theorem gram_det_one (hk : LinearIndependent ℚ k) (G : Matrix (Fin d) (Fin d) 
     exact_mod_cast h
   have hdm := congrArg Matrix.det hGW
   rw [Matrix.det_mul, Matrix.det_one] at hdm
-  have hunit : IsUnit G.det := isUnit_of_mul_eq_one _ _ hdm
-  rcases Int.isUnit_iff.1 hunit with h | h
+  rcases Int.eq_one_or_neg_one_of_mul_eq_one hdm with h | h
   · exact h
   · omega
 
