@@ -47,3 +47,7 @@ After an outside reader suggested a deficit-by-deficit table for Verheiden's 198
 Lead sentences revised after the cold check (audit/claims-table.md) and approved ("approved"), 15 December 2026:
 - Paper: "Table 1 shows, for every deficit, whether a further $\pm1$ row can always be added; up to deficit 12, this is the part of Verheiden's question that asks for further $\pm1$ rows rather than a Hadamard completion."
 - README: "Table 1 of the paper shows, for every deficit, whether a further $\pm1$ row can always be added; up to deficit 12, this is the part of Verheiden's 1980 question that asks for further $\pm1$ rows rather than a Hadamard completion:"
+
+## Certificate-count sentence (approved 15 December 2026)
+
+An outside reader noted that "seventy-three finite arrays of widths 20 to 40" is inaccurate: 21 of the 73 records hold an array of width $2b$ (40 to 64) and 30 hold two arrays. Approved fix ("ok, fix it"): paper, "Seventy-three certified records for block widths $b$ from $20$ to $40$, each checked by an exact program, supply the inputs, and an induction on $h$ covers every interval."; README, "Seventy-three certified records for block widths 20 to 40 supply the inputs, checked by `make verify`." Documentation only; Section 6 already described the records correctly. The same inaccuracy in the README verification paragraph ("small orthogonal arrays at widths 20 to 40") was aligned under that approval: "small orthogonal arrays for block widths 20 to 40, some of twice the block width".
