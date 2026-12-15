@@ -68,6 +68,8 @@ theorem upd_rep (R : ℕ) (f p q : ℕ → ℕ) (hq : ∀ t, t < R → q t ≤ f
     packF R f + packF R p - packF R q = packF R (fun t => f t + p t - q t) := by
   rw [packF_add, packF_sub R (fun t => f t + p t) q hq]
 
+theorem nat_upd (a p q : ℕ) (h : q ≤ a + p) : ((a + p - q : ℕ) : ℤ) = a + p - q := by omega
+
 /-! ### The consistency check -/
 
 /-- All of the first `k` digit pairs are consistent. -/
@@ -300,9 +302,8 @@ theorem go_sound : ∀ (n j S Rm m : ℕ), j + n = W →
         refine ⟨?_, hgrel t ht⟩
         have hf := (hrel t ht).1
         rw [sumFrom_succ0]
-        have hq' := hq t ht
-        rcases hu t ht j hjW with h | h | h <;> simp only [h, hxj] at hq' ⊢ <;> split_ifs at hq' ⊢ <;>
-          omega
+        rw [nat_upd _ _ _ (hq t ht)]
+        rcases hu t ht j hjW with h | h | h <;> simp [h, hxj] <;> linarith
       · intro i hi
         by_cases hij : i = j
         · subst hij
@@ -325,9 +326,8 @@ theorem go_sound : ∀ (n j S Rm m : ℕ), j + n = W →
         refine ⟨?_, hgrel t ht⟩
         have hf := (hrel t ht).1
         rw [sumFrom_succ0]
-        have hq' := hq t ht
-        rcases hu t ht j hjW with h | h | h <;> simp only [h, hxj] at hq' ⊢ <;> split_ifs at hq' ⊢ <;>
-          omega
+        rw [nat_upd _ _ _ (hq t ht)]
+        rcases hu t ht j hjW with h | h | h <;> simp [h, hxj] <;> linarith
       · intro i hi
         by_cases hij : i = j
         · subst hij
@@ -425,38 +425,45 @@ theorem complete_of_go (nR : ℕ) (mp : List ℕ) (Q : List (ℕ × ℕ × ℤ))
     have hnn : ∀ t, t < Q.length → 0 ≤ absFrom (uOf mp Q) t 1 31 := fun t ht =>
       (sum_bounds (uOf mp Q) (xe y) t 31 1 (fun k _ hk => hu t ht k (by omega))
         (fun k _ hk => hx k (by omega))).2.1
-    obtain ⟨v, hv, hbits⟩ := go_sound Q.length 32 (by norm_num) (uOf mp Q) (xe y) hu hx hrow
-      cP cN cA V hP hN hA 31 1 S1 Rm1 0 (by norm_num)
-      ⟨fun t => (64 + uOf mp Q t 0).toNat, fun t => (absFrom (uOf mp Q) t 1 31).toNat,
-        hS1, hR1, ?_⟩ ?_ (by norm_num) hgo
-    · refine ⟨v, hv, ?_⟩
-      funext i
-      have hb := hbits i.val i.isLt
-      have hxi : xe y i.val = y i := by simp [xe, i.isLt]
-      rw [hxi] at hb
-      simp only [ofMaskV]
-      rcases hy i with h | h
-      · rw [h] at hb
-        simp at hb
-        simp [hb, h]
-      · rw [h] at hb
-        simp at hb
-        simp [hb, h]
-    · intro t ht
+    have hrelinit : ∀ t, t < Q.length →
+        (((fun t => (64 + uOf mp Q t 0).toNat) t : ℕ) : ℤ) = 64 + sumFrom (uOf mp Q) (xe y) t 0 1 ∧
+        (((fun t => (absFrom (uOf mp Q) t 1 31).toNat) t : ℕ) : ℤ) =
+          absFrom (uOf mp Q) t 1 (32 - 1) := by
+      intro t ht
       have e1 : sumFrom (uOf mp Q) (xe y) t 0 1 = uOf mp Q t 0 := by
         simp [sumFrom, hx0]
       have e2 : (32 - 1 : ℕ) = 31 := rfl
       have hs := hu t ht 0 (by norm_num)
       refine ⟨?_, ?_⟩
-      · rw [e1]
+      · show (((64 + uOf mp Q t 0).toNat : ℕ) : ℤ) = _
+        rw [e1]
         have : 0 ≤ 64 + uOf mp Q t 0 := by omega
-        exact_mod_cast Int.toNat_of_nonneg this
-      · rw [e2]
+        exact Int.toNat_of_nonneg this
+      · show (((absFrom (uOf mp Q) t 1 31).toNat : ℕ) : ℤ) = _
+        rw [e2]
         exact Int.toNat_of_nonneg (hnn t ht)
-    · intro i hi
+    have hm1init : ∀ i, i < 1 → (0 : ℕ).testBit i = decide (xe y i = -1) := by
+      intro i hi
       have : i = 0 := by omega
       subst this
       simp [hx0]
+    obtain ⟨v, hv, hbits⟩ := go_sound Q.length 32 (by norm_num) (uOf mp Q) (xe y) hu hx hrow
+      cP cN cA V hP hN hA 31 1 S1 Rm1 0 (by norm_num)
+      ⟨fun t => (64 + uOf mp Q t 0).toNat, fun t => (absFrom (uOf mp Q) t 1 31).toNat,
+        hS1, hR1, hrelinit⟩ hm1init (by norm_num) hgo
+    refine ⟨v, hv, ?_⟩
+    funext i
+    have hb := hbits i.val i.isLt
+    have hxi : xe y i.val = y i := by simp [xe, i.isLt]
+    rw [hxi] at hb
+    simp only [ofMaskV]
+    rcases hy i with h | h
+    · rw [h] at hb
+      simp at hb
+      simp [hb, h]
+    · rw [h] at hb
+      simp at hb
+      simp [hb, h]
   intro x hx hz
   rcases hx 0 with h | h
   · exact Or.inl (core x hx hz h)
