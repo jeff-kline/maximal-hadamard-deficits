@@ -42,3 +42,53 @@ theorem Bn_nondeg (hn : 0 < n) : (Bn n).Nondegenerate := by
     LinearMap.SeparatingLeft (Bn n) ∧ LinearMap.SeparatingRight (Bn n))
 
 end MaxDef.Lattice
+
+namespace MaxDef.Lattice
+
+variable (n : ℕ)
+
+theorem Bn_add_left (x y z : Fin n → ℚ) : Bn n (x + y) z = Bn n x z + Bn n y z := by
+  rw [map_add, LinearMap.add_apply]
+
+theorem Bn_add_right (x y z : Fin n → ℚ) : Bn n x (y + z) = Bn n x y + Bn n x z := by
+  rw [map_add]
+
+theorem Bn_sub_left (x y z : Fin n → ℚ) : Bn n (x - y) z = Bn n x z - Bn n y z := by
+  rw [map_sub, LinearMap.sub_apply]
+
+theorem Bn_sub_right (x y z : Fin n → ℚ) : Bn n x (y - z) = Bn n x y - Bn n x z := by
+  rw [map_sub]
+
+theorem Bn_smul_left (c : ℚ) (x y : Fin n → ℚ) : Bn n (c • x) y = c * Bn n x y := by
+  rw [map_smul, LinearMap.smul_apply, smul_eq_mul]
+
+theorem Bn_smul_right (c : ℚ) (x y : Fin n → ℚ) : Bn n x (c • y) = c * Bn n x y := by
+  rw [map_smul, smul_eq_mul]
+
+theorem Bn_zero_right (x : Fin n → ℚ) : Bn n x 0 = 0 := by
+  rw [map_zero]
+
+theorem Bn_sum_left {α : Type*} (t : Finset α) (g : α → Fin n → ℚ) (w : Fin n → ℚ) :
+    Bn n (∑ i ∈ t, g i) w = ∑ i ∈ t, Bn n (g i) w := by
+  rw [map_sum, LinearMap.sum_apply]
+
+theorem Bn_sum_right {α : Type*} (t : Finset α) (w : Fin n → ℚ) (g : α → Fin n → ℚ) :
+    Bn n w (∑ i ∈ t, g i) = ∑ i ∈ t, Bn n w (g i) := by
+  rw [map_sum]
+
+/-- The vector `c = n e_{i₀}`. -/
+noncomputable def cvec (i₀ : Fin n) : Fin n → ℚ := Pi.single i₀ (n : ℚ)
+
+theorem Bn_cvec_left (hn : 0 < n) (i₀ : Fin n) (x : Fin n → ℚ) : Bn n (cvec n i₀) x = x i₀ := by
+  have hn' : (n : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hn.ne'
+  rw [Bn_apply, cvec, single_dotProduct]
+  field_simp
+
+theorem Bn_self_eq_zero (hn : 0 < n) (x : Fin n → ℚ) (h : Bn n x x = 0) : x = 0 := by
+  have hn' : (n : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hn.ne'
+  rw [Bn_apply] at h
+  rcases div_eq_zero_iff.mp h with h | h
+  · exact dotProduct_self_eq_zero.mp h
+  · exact absurd h hn'
+
+end MaxDef.Lattice

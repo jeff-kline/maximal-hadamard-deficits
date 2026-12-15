@@ -28,12 +28,13 @@ theorem isTorsionFree_int : Module.IsTorsionFree ℤ M :=
     exact smul_right_injective M (Int.cast_ne_zero.mpr hr0) h2⟩
 end
 
-variable {M : Type*} [AddCommGroup M] [Module ℚ M]
+universe u
+variable {M : Type u} [AddCommGroup M] [Module ℚ M]
 
 /-- A finitely generated `ℤ`-submodule of full rank is the `ℤ`-span of a `ℚ`-basis. -/
 theorem exists_basis (N : Submodule ℤ M) (hfg : N.FG)
     (hspan : Submodule.span ℚ (N : Set M) = ⊤) :
-    ∃ (ι : Type) (_ : Fintype ι) (b : Basis ι ℚ M), N = Submodule.span ℤ (Set.range b) := by
+    ∃ (ι : Type u) (_ : Fintype ι) (b : Basis ι ℚ M), N = Submodule.span ℤ (Set.range b) := by
   haveI : Module.IsTorsionFree ℤ M := isTorsionFree_int M
   haveI : Module.Finite ℤ N := Module.Finite.iff_fg.mpr hfg
   let bN := Module.Free.chooseBasis ℤ N
