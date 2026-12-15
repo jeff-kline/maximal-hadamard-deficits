@@ -33,10 +33,11 @@ theorem reflect_family (n : ℕ) (hn : 0 < n) (c : Fin n → ℚ) (r : Fin n →
       rw [Bn_comm n w (r j)]
       field_simp
       ring
-    · rw [Finset.sum_sub_distrib, ← Finset.sum_smul, ← Finset.mul_sum, ← Finset.sum_div]
-      have hsw : ∑ i, Bn n (r i) w = Bn n s w := by
+    · have hsw : ∑ i, Bn n (r i) w = Bn n s w := by
         rw [hs, Bn_sum_left]
-      rw [hsw]
+      have key : ∑ i, 2 * Bn n (r i) w / Bn n w w = 2 * Bn n s w / Bn n w w := by
+        rw [← Finset.sum_div, ← Finset.mul_sum, hsw]
+      rw [Finset.sum_sub_distrib, ← Finset.sum_smul, key]
       have hcs : Bn n s c = Bn n c s := Bn_comm n s c
       have h2 : 2 * Bn n s w / Bn n w w = 1 := by
         have e1 : Bn n w w = 2 * (n - Bn n s c) := by
