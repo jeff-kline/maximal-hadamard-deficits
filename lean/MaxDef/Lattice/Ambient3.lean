@@ -31,10 +31,12 @@ theorem ambient_family (n : ℕ) (hn : 4 ∣ n) (hpos : 0 < n) (i₀ : Fin n) :
     rw [Bn_apply, blockRow_dot, hq]
     by_cases h : i = j
     · have : finProdFinEquiv.symm i = finProdFinEquiv.symm j := by rw [h]
-      simp [h, this, hn']
+      rw [if_pos this, if_pos h, Int.cast_natCast]
+      exact div_self hn'
     · have : ¬ finProdFinEquiv.symm i = finProdFinEquiv.symm j := fun e =>
         h (finProdFinEquiv.symm.injective e)
-      simp [h, this]
+      rw [if_neg this, if_neg h]
+      simp
   exact reflect_family (k * 4) hpos (cvec (k * 4) i₀) _ hr (Bn_cvec_self _ hpos i₀)
 
 end MaxDef.Lattice

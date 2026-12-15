@@ -69,7 +69,8 @@ theorem charOn_span (c : Fin n → ℚ) (S : Set (Fin n → ℚ))
     obtain ⟨z, hz⟩ := hint x hx y hy
     refine ⟨a + b - z, ?_⟩
     have hyx : Bn n y x = Bn n x y := Bn_comm n y x
-    rw [Bn_add_right, Bn_add_left, Bn_add_left, Bn_add_right, Bn_add_right, hyx, hz]
+    simp only [Bn_add_right, Bn_add_left]
+    rw [hyx, hz]
     push_cast
     linear_combination ha + hb
   · intro r x hx ⟨m, hm⟩
@@ -77,8 +78,7 @@ theorem charOn_span (c : Fin n → ℚ) (S : Set (Fin n → ℚ))
     obtain ⟨t, ht⟩ := Int.even_mul_pred_self r
     have ht' : (r : ℚ) * ((r : ℚ) - 1) = t + t := by exact_mod_cast ht
     refine ⟨r * m - z * t, ?_⟩
-    rw [map_zsmul, LinearMap.smul_apply, map_zsmul, LinearMap.smul_apply, map_zsmul, zsmul_eq_mul,
-      zsmul_eq_mul]
+    simp only [map_zsmul, LinearMap.smul_apply, zsmul_eq_mul]
     push_cast
     linear_combination (r : ℚ) * hm + ((r : ℚ) - (r : ℚ) ^ 2) * hz - (z : ℚ) * ht'
 
@@ -106,7 +106,8 @@ theorem charOn_sup {c : Fin n → ℚ} {N₁ N₂ : Submodule ℤ (Fin n → ℚ
   obtain ⟨b, hb⟩ := h2 x2 hx2
   obtain ⟨z, hz⟩ := hx x1 hx1 x2 hx2
   refine ⟨a + b - z, ?_⟩
-  rw [Bn_add_right, Bn_add_left, Bn_add_left, Bn_add_right, Bn_add_right, Bn_comm n x2 x1, hz]
+  simp only [Bn_add_right, Bn_add_left]
+  rw [Bn_comm n x2 x1, hz]
   push_cast
   linear_combination ha + hb
 
