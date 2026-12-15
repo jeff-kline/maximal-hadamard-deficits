@@ -16,3 +16,7 @@ Object: local candidate commit `d2f87cfbc34cf222b32bf31a039d3d6a42caa700`, extra
 The PDF built from the extraction equals the committed reading copy and the hash recorded in `VERIFICATION.md`. The first build ran with no `build/` directory present, so it is a first-run build.
 
 Not covered: other operating systems and TeX distributions; a tag or provider archive (none exists).
+
+## Rerun at 4c361c7
+
+Commit `4c361c760e46e7247c2dcb108b4975fe004d2b6b` differs from d2f87cf only in records (`ADMISSION.md`, this file, the manifest, and `audit/inputs/`: the two data files the frozen working note links to, a placeholder for an excluded earlier note, and a path fix in the input digests). From a clean `git archive 4c361c7` extraction: `make -s verify` with Node.js absent prints `Verification transcript MATCH`; `make -s paper` gives SHA-256 `7c2120584165f40481ad0a49ccf26ce4a375c8de299b45d3da538f0dc00b6d4b`; every manifest digest checks.
