@@ -70,9 +70,7 @@ theorem Ulat_dual : (Bn n).dualSubmodule (Ulat n u) = Ulat n u := by
     rw [e]
     refine Submodule.sum_mem _ fun i _ => ?_
     obtain ⟨z, hz⟩ := hy (u i) (Submodule.subset_span ⟨i, rfl⟩)
-    have hz' : Bn n y (u i) = z := by
-      rw [Bn_comm n y (u i)]
-      exact hz
+    have hz' : Bn n y (u i) = z := hz
     rw [hz', Int.cast_smul_eq_zsmul]
     exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
   · exact le_dual_of_integral (Ulat_integral n u hu)

@@ -1,4 +1,5 @@
 import MaxDef.Basic
+import MaxDef.Lattice.Forbidden
 
 /-!
 # Principal statements (round 1: statements only)
@@ -16,7 +17,13 @@ Kneser's classification enters through `KneserNormOne d`. -/
 theorem forbidden (n d : ℕ) (hn : 4 ∣ n) (hd : d ∈ forbiddenSet) (hK : KneserNormOne d)
     (A : Matrix (Fin (n - d)) (Fin n) ℤ) (hA : IsOrthSign A) :
     ∃ x : Fin n → ℤ, IsSignVec x ∧ A *ᵥ x = 0 := by
-  sorry
+  by_cases hpos : 0 < n
+  · by_cases hdn : d ≤ n
+    · exact forbidden_lattice n d hn hK A hA hpos hdn
+    · exact ⟨fun _ => 1, fun _ => Or.inl rfl, funext fun a => absurd a.2 (by omega)⟩
+  · have h0 : n = 0 := by omega
+    subst h0
+    exact ⟨fun i => i.elim0, fun i => i.elim0, funext fun a => absurd a.2 (by omega)⟩
 
 /-- Paper Theorem 3 for `(b, M) = (32, 19)`. -/
 theorem window32 (hK : ∀ r ∈ forbiddenSet, KneserNormOne r) (h : ℕ) (hh : IsHadamardOrder h)

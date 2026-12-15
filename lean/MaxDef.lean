@@ -9,4 +9,8 @@ import MaxDef.Lattice.Gen
 import MaxDef.Lattice.UFacts
 import MaxDef.Lattice.LLat
 import MaxDef.Lattice.MLat
+import MaxDef.Lattice.Basis
+import MaxDef.Lattice.KLat
+import MaxDef.Lattice.KGram
+import MaxDef.Lattice.Forbidden
 import MaxDef.Theorems

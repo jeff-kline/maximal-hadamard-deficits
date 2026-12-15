@@ -66,7 +66,7 @@ theorem pp_val (hpos : 0 < n) (m : ℕ) (hm : n = 4 * m) (i₀ i j : Fin n) :
   have hm0 : (m : ℚ) ≠ 0 := by
     have : m ≠ 0 := by omega
     exact_mod_cast this
-  simp only [pvec, Bn_smul_left, Bn_smul_right, Bn_sub_left, Bn_sub_right, Bn_Ev_Ev, hmq]
+  simp only [pvec, Bn_smul_left, Bn_smul_right, Bn_sub_left, Bn_sub_right, Bn_Ev_Ev, hmq, if_true]
   field_simp <;> ring
 
 theorem pcoord (m : ℕ) (i₀ j : Fin n) :
@@ -95,11 +95,11 @@ theorem int_symm {x y : Fin n → ℚ} (h : ∃ z : ℤ, Bn n x y = z) : ∃ z :
   exact ⟨z, by rw [Bn_comm n y x]; exact hz⟩
 
 /-- Generators of `L`. -/
-def Lgens (A : Matrix (Fin r) (Fin n) ℤ) (m : ℕ) (i₀ : Fin n) : Set (Fin n → ℚ) :=
+noncomputable def Lgens (A : Matrix (Fin r) (Fin n) ℤ) (m : ℕ) (i₀ : Fin n) : Set (Fin n → ℚ) :=
   {cvec n i₀} ∪ Set.range (rowQ A) ∪ Set.range (pvec m i₀)
 
 /-- The lattice `L`. -/
-def Llat (A : Matrix (Fin r) (Fin n) ℤ) (m : ℕ) (i₀ : Fin n) : Submodule ℤ (Fin n → ℚ) :=
+noncomputable def Llat (A : Matrix (Fin r) (Fin n) ℤ) (m : ℕ) (i₀ : Fin n) : Submodule ℤ (Fin n → ℚ) :=
   Submodule.span ℤ (Lgens A m i₀)
 
 section
@@ -120,7 +120,7 @@ theorem gens_int : ∀ x ∈ Lgens A m i₀, ∀ y ∈ Lgens A m i₀, ∃ z : �
     · exact ⟨-(2 * m), by simp [h]⟩
   simp only [Lgens, Set.mem_union, Set.mem_singleton_iff, Set.mem_range]
   rintro x ((rfl | ⟨a, rfl⟩) | ⟨j, rfl⟩) y ((rfl | ⟨b, rfl⟩) | ⟨k, rfl⟩)
-  · exact ⟨n, by rw [Bn_cvec_self n hpos]⟩
+  · exact ⟨n, by rw [Bn_cvec_self n hpos]; simp⟩
   · exact hcx _ (hrow b)
   · exact hcx _ (hp k)
   · exact int_symm (hcx _ (hrow a))
