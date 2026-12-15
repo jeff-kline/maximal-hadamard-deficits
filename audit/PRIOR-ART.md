@@ -53,3 +53,5 @@ Automated requests failed for these; a failed request does not establish a paywa
 ## Recommendation
 
 P1 PARTIAL. The Verheiden papers are now read; the author reports Bulutoglu–Kaziska and Beder unavailable (15 December 2026). If they remain unread, tagging needs the author's explicit acceptance of this partial state; an earlier release's acceptance does not carry over.
+
+Author's decision, 15 December 2026: P1 PARTIAL accepted for this release (Beder, Bulutoglu–Kaziska, Kneser, Goldberger–Strassler and Manjhi unread). A rescan within 7 days before any tag remains required.
