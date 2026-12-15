@@ -12,14 +12,20 @@ Bounded record, 15 December 2026. Novelty statements are limited to the sources 
 - **Craigen–Faucher–Low–Wares, LAA 439 (2013)**: full text read for the predecessor release; this session relies on that record and on review E's own proof of the $K\otimes\mathbf 1_s$ family.
 - **Kline, doi:10.5281/zenodo.25221567** (predecessor): maximal $18\times32$ array; sizes of maximal sets near $n$ at large multiples of four.
 
+## Verheiden's journal papers, read 15 December 2026 (PDFs supplied by the author)
+
+- **JCTA 25 (1978) 267–276** (SHA-256 of the supplied PDF `e9109c68…`): Section 3, Theorem 3.6, completion for $r\le7$ with a computer step; "counterexamples exist (see [1]) to show that the completion of the last seven rows is the most that could possibly be expected in general".
+- **JCTA 27 (1979) 198–212, "… II"** (`9c857a10…`): general rational completions $YY^{\mathsf T}=B$ and power-of-two denominators (Theorems 2.1–2.3), Corollaries 2.4 ($r\le7$ integral) and 2.5 ($r\le16$ half-integral) via Kneser; p. 205, the remark that for $r=9,10,11,13$, $1,2,3,1$ columns may be taken integral (journal form of thesis p. 11); Section 3 on symmetric designs. No statement about adding a $\pm1$ row.
+- **JCTA 29 (1980) 336–345, "Integral and rational completions of Hadamard matrices"** (`924b6d05…`): Theorem 3.1, a rational completion with $2^eY$ integral and each added row of one parity; **Theorem 3.2, Hadamard completion for $r\le7$ without a computer** (parity, Corollary 2.2, a $4\times4$ Hadamard transform for even rows); Theorems 3.7–3.9, integral completions for $r\le12$; p. 344, the question "whether the above-determined integral completion for $r\le12$ can be improved to a Hadamard completion or at least whether further $\pm1$ rows may be added on", Hall's $4n=12$, $r=8$ example, and **a maximal $12\times24$ array (3.30), deficit 12**, "a computer search … shows" maximality. The coordinator decoded (3.30) from the page image and checked it: 12 orthogonal rows, no orthogonal sign row among all $2^{24}$; control (11 rows) has 24.
+
+Consequences for credit: the computer-free proof of the seven-row theorem is Verheiden's (1980); the first known maximal set of deficit 12 is Verheiden's (1980), before Mark's; Theorem 2 answers Verheiden's 1980 question at deficits 9, 10 and 11. Not found in the three papers: a $\pm1$ row at deficits 9, 10, 11 or 13; the characteristic-vector lemma; any deficit set over all lengths.
+
 ## Sources not obtained
 
 Automated requests failed for these; a failed request does not establish a paywall. Crossref lists an Elsevier open-archive license for both Verheiden JCTA papers, so they may be freely readable in a browser.
 
 | Source | Why it matters | Attempt |
 |---|---|---|
-| Verheiden, JCTA 27 (1979) 198–212, "… II" (doi:10.1016/0097-3165(79)90046-3) | Thesis Sections 1, 2, 5 are drawn from it; zbMATH keywords "unimodular matrices, indecomposable forms"; likeliest journal home of the p. 11 remark | ScienceDirect 403 (review D); metadata only |
-| Verheiden, JCTA 29 (1980) 336–345, "Integral and rational completions of Hadamard matrices" | Same subject | Elsevier API 400 (needs key); ScienceDirect 403 |
 | Beder, JSPI 72 (1998) 7–14, and erratum JSPI 84 (2000) 343 | Poses the question; tables | 403; previews only (predecessor) |
 | Bulutoglu–Kaziska, JSPI 139 (2009) 3381–3383 | $13\times32$ array, table for $n\le64$, tensoring lemma | 403; preview only (predecessor) |
 | Kneser, Arch. Math. 8 (1957) 241–250 | Classification used as external input | paywall; attribution supported by Verheiden's thesis (Cor. 2.4), Elkies p. 645 and SPLAG Ch. 16 (pp. 406–420 per Crossref; table number not seen) |
@@ -36,14 +42,14 @@ Automated requests failed for these; a failed request does not establish a paywa
 
 | Statement | Earlier source | This paper |
 |---|---|---|
-| Deficits 1–7: completion to a Hadamard matrix | Hall ($\le4$), Verheiden ($\le7$, partly by computer) | Theorem 2 iterated; proof without computer search. Credited, not new |
+| Deficits 1–7: completion to a Hadamard matrix | Hall ($\le4$), Verheiden ($\le7$: 1978 partly by computer; 1980 Theorem 3.2 without) | Theorem 2 iterated; a lattice form of Verheiden's parity argument. Credited, not new |
 | Deficits 9, 10, 11, 13: integral columns of a rational completion | Verheiden, thesis p. 11 | Credited |
 | Deficits 9, 10, 11, 13: a further $\pm1$ row | not found in the sources read | stated as not found; the 1979 and 1980 papers unread |
-| Integral-to-$\pm1$ step via the characteristic vector $ne_1$ | not found; nearest: Mark's mod-8 parity congruence and all-odd integer vector (no sign vector) | stated as not found; Mark credited |
+| Integral-to-$\pm1$ step via the characteristic vector $ne_1$ | not found; nearest: Verheiden 1980 Theorem 3.1 (parity normalization of a whole completion, effective at $r\le7$) and Mark's mod-8 congruence | the single-vector lattice form stated as not found; both credited |
 | Deficit set $\{8,12\}\cup\{14,15,\dots\}$ (Theorem 1), Theorem 3, bilinear test, two-block lift | not found | stated as not found |
 | Tensoring lemma | Bulutoglu–Kaziska | credited |
-| Known deficits 8, 12, 14, 19, $2^t(s-1)$ | Hall, Mark, Kline, Bulutoglu–Kaziska, Craigen et al. | credited; consistency with Theorem 2 checked by review E |
+| Known deficits 8, 12, 14, 19, $2^t(s-1)$ | Hall, Verheiden (12, 1980), Mark, Kline, Bulutoglu–Kaziska, Craigen et al. | credited; consistency with Theorem 2 checked by review E |
 
 ## Recommendation
 
-P1 PARTIAL. The author has been asked for the 1979 and 1980 Verheiden papers, Bulutoglu–Kaziska and Beder. If they remain unread, tagging needs the author's explicit acceptance of this partial state; an earlier release's acceptance does not carry over.
+P1 PARTIAL. The Verheiden papers are now read; the author reports Bulutoglu–Kaziska and Beder unavailable (15 December 2026). If they remain unread, tagging needs the author's explicit acceptance of this partial state; an earlier release's acceptance does not carry over.

@@ -35,7 +35,7 @@ Mechanism: the characteristic vector $ne_1$ and the vectors $\tfrac n2(e_j-e_1)$
 
 ## Reach
 
-1. Verheiden's seven-row completion theorem (1978, Theorem 3.6), a named result other than the headline: Theorem 2 iterated gives it under the same hypotheses ($4\mid n$, $n-d$ orthogonal sign rows, $d\le7$) with no computer case analysis. Status: proof in `audit/inputs/forbidden.md`, examination pending (A).
+1. (Superseded 15 December 2026: Verheiden 1980, Theorem 3.2 already proves the seven-row theorem without a computer.) Verheiden's 1980 question (p. 344) whether further $\pm1$ rows can be added at deficits up to 12: Theorem 2 answers it at 9, 10 and 11. Status: proof in `audit/inputs/forbidden.md`, examination pending (A).
 2. Verheiden's remark (thesis p. 11) that at r = 9, 10, 11, 13 at least 1, 2, 3, 1 columns can be taken integral: Theorem 2 gives the same counts for $\pm1$ rows. Same status.
 3. Candidate, not in the draft: for a maximal array of deficit 8, the complementary lattice $K$ has no norm-one vector, so by the rank-8 classification $K\cong E_8$; this speaks to Mark's "$E_8$ explanation" lead. Follows from Steps 1–5 plus the rank-8 classification; unexamined. Author decides whether to add it.
 
