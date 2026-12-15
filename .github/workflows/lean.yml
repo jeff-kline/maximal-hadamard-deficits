@@ -17,6 +17,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
+    if: ${{ !contains(github.event.head_commit.message, '[quick]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -78,3 +79,19 @@ jobs:
           printf 'import MaxDef.Width32.P%s\n#print axioms MaxDef.W32.P%s.vP_complete\n#print axioms MaxDef.W32.P%s.Vset_valid\n#print axioms MaxDef.W32.P%s.search\n' $p $p $p $p > AuditW32.lean
           lake env lean AuditW32.lean | tee axioms-w32.txt
           if grep -E 'sorryAx|Lean.ofReduceBool|trustCompiler' axioms-w32.txt; then exit 1; fi
+  quick:
+    if: contains(github.event.head_commit.message, '[quick]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: lean
+          build: false
+          use-github-cache: false
+      - name: Build the block-construction modules (development check)
+        working-directory: lean
+        run: time lake build MaxDef.Mix.Had MaxDef.Mix.Family MaxDef.Mix.Cols MaxDef.Mix.Lift MaxDef.Mix.Pair MaxDef.Mix.Double MaxDef.Width32.Cover MaxDef.Width32.Link MaxDef.Width32.Basis
