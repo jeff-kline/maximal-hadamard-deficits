@@ -24,3 +24,7 @@ Commit `4c361c760e46e7247c2dcb108b4975fe004d2b6b` differs from d2f87cf only in r
 ## Rerun at 123a8f9
 
 Commit `123a8f9` changes the paper and README (Verheiden credit, revised abstract), so the reading copy changed. From a clean `git archive 123a8f9` extraction: `make -s verify` with Node.js absent prints `Verification transcript MATCH`; two `make -s paper` builds both give SHA-256 `a3c8eee4a3ab6ff1f03d47c14c6ff5fe7cd0fec78bfa061ef4369e831fc62b15`, equal to the committed PDF and the hash in `VERIFICATION.md`; every manifest digest checks. Neither verifier nor `code/expanded.json` changed.
+
+## Rerun at 49ba0e3
+
+Commit `49ba0e3` adds Table 1 to the paper and its copy to the README, so the reading copy changed (now 9 pages). From two clean `git archive 49ba0e3` extractions: `make -s verify`, with the project venv as `PYTHON` and Node.js absent from `PATH`, prints `Verification transcript MATCH`; `make -s verify-node` with an explicitly given Node.js v24 prints `Node transcript MATCH`; `make -s paper` in each extraction gives SHA-256 `bbe4fdd5d136442294f2bffc6737bd8574fc56c3751e967f562ff10e2844b959`, equal to the committed PDF and the hash in `VERIFICATION.md`; all 37 entries of `MANIFEST.sha256` check.
