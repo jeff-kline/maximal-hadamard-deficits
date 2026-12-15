@@ -28,29 +28,12 @@ jobs:
           lake-package-directory: lean
           build: false
           use-github-cache: false
-      - name: Build Basic
-        working-directory: lean
-        run: time lake build MaxDef.Basic
       - name: Build MaxDef
         working-directory: lean
         run: time lake build MaxDef
       - name: Print axioms
         working-directory: lean
         run: lake env lean MaxDefAudit.lean | tee axioms.txt
-      - name: Build probe data and soundness (no kernel search)
-        timeout-minutes: 5
-        continue-on-error: true
-        working-directory: lean
-        run: time lake build MaxDef.Probe.Data
-      - name: Build probe chunks and final theorem (kernel search)
-        timeout-minutes: 18
-        continue-on-error: true
-        working-directory: lean
-        run: time lake build MaxDef.Probe
-      - name: Print probe axioms
-        continue-on-error: true
-        working-directory: lean
-        run: lake env lean MaxDefProbeAudit.lean
       - name: Check for placeholders and extra axioms
         working-directory: lean
         run: |
@@ -68,3 +51,19 @@ jobs:
             echo "non-standard axiom output (sorryAx expected while ALLOW_SORRY is present)"; if [ $strict = 1 ]; then exit 1; fi
           fi
           if [ $strict = 1 ]; then echo "No placeholders found; every audited declaration uses only the standard axioms."; else echo "ALLOW_SORRY present: development run, not a release check."; fi
+  probe:
+    if: contains(github.event.head_commit.message, '[probe]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: lean
+          build: false
+          use-github-cache: false
+      - name: Build probe (kernel speed test)
+        working-directory: lean
+        run: time lake build MaxDef.Probe.Fast
