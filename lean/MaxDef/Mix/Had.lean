@@ -82,8 +82,8 @@ theorem hadamard_mod4 {h : ℕ} (h3 : 3 ≤ h) {H : Matrix (Fin h) (Fin h) ℤ} 
     intro k
     rcases hs i1 k with h1 | h1 <;> rcases hs i2 k with h2 | h2 <;> rcases hs i0 k with h0 | h0 <;>
       first
-      | exact ⟨1, by rw [h0, h1, h2]; norm_num⟩
-      | exact ⟨0, by rw [h0, h1, h2]; norm_num⟩
+      | (refine ⟨1, ?_⟩; rw [h0, h1, h2]; norm_num; done)
+      | (refine ⟨0, ?_⟩; rw [h0, h1, h2]; norm_num; done)
   choose t ht using key
   have : (h : ℤ) = 4 * ∑ k, t k := by
     rw [← hsum, Finset.mul_sum]

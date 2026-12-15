@@ -38,7 +38,9 @@ theorem occurs_of_family {ι κ : Type} [Fintype ι] [Fintype κ] (n d : ℕ)
         intro k
         rw [← hρ]
         rcases hs (ρ a) k with h | h <;> rw [h] <;> norm_num
-      simp [this, hκ, haa]
+      rw [Finset.sum_congr rfl fun k _ => this k, if_pos haa, mul_one, Finset.sum_const,
+        Finset.card_univ, hκ]
+      simp
     · have hne : ρ a ≠ ρ a' := fun e => haa (ρ.injective e)
       rw [ho _ _ hne]
       simp [haa]
