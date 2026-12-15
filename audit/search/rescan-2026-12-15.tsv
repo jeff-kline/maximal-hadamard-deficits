@@ -1,0 +1,38 @@
+date	source	query	status	count	disposition
+2026-12-15	GitHub code	Verheiden Hadamard	done	0	
+2026-12-15	GitHub code	Verheiden completion	done	1	kami9811/constant-weight-code-reproduction: unrelated (coding theory)
+2026-12-15	GitHub code	"maximal partial Hadamard"	done	0	
+2026-12-15	GitHub code	"partial Hadamard" deficit	done	0	
+2026-12-15	GitHub code	"partial Hadamard" unimodular	done	0	
+2026-12-15	GitHub code	"partial Hadamard" "characteristic vector"	done	0	
+2026-12-15	GitHub code	Hadamard completion unimodular lattice	done	0	
+2026-12-15	GitHub code	"unextendible" Hadamard rows	done	0	
+2026-12-15	GitHub code	"row-Hadamard"	done	0	
+2026-12-15	GitHub code	Beder Hadamard conjecture	done	0	
+2026-12-15	GitHub code	Bulutoglu Kaziska	done	0	
+2026-12-15	GitHub code	"maximal sets" orthogonal sign rows	done	0	
+2026-12-15	GitHub repos	partial hadamard	done	5	damek/counting_hadamard, chinmayhegde/lea-hadamard (counting); lluiseriksson/partial-hadamard-quadratic-c23c (counting, README read); teobanica/041 (counting, 041.tex grepped); jeff-kline/partial-hadamard-two-thirds (predecessor)
+2026-12-15	GitHub repos	hadamard completion	done	1	L-iet/HadamardCompletionTheory: already credited (Mark)
+2026-12-15	GitHub repos	maximal partial hadamard	done	0	
+2026-12-15	GitHub repos	hadamard deficit	done	1	this repository
+2026-12-15	arXiv API	all:"partial Hadamard", newest first	done after one HTTP 429 retry	20	2603.30013 counting; 2312.12035 embeddability (abstract read); rest unrelated or older and known
+2026-12-15	arXiv API	all:maximal AND all:Hadamard AND all:rows	done	8	no maximal partial Hadamard work
+2026-12-15	arXiv API	all:Hadamard AND all:completion	done	15	none relevant
+2026-12-15	arXiv API	all:"row-Hadamard"	done	1	unrelated
+2026-12-15	arXiv API	all:Hadamard AND all:unimodular	done	10	none relevant
+2026-12-15	Hexagon	RSS /rss/all	done	50	15 Dec items; no relevant hit
+2026-12-15	Hexagon	/list/2612 pages 1-10, title screen	done	2291	2612.00559 Diakin (cited); 2612.00499 Banica counting; 2612.00634 Latin squares; rest unrelated
+2026-12-15	aiXiv API	partial Hadamard	done	10	counting and unrelated; 2612.01949 = Banica 041
+2026-12-15	aiXiv API	maximal partial Hadamard	done	10	none relevant
+2026-12-15	aiXiv API	Hadamard completion	done	10	2611.03103 and 2610.01270 abstracts read: different objects; 2612.02489 Diakin (cited)
+2026-12-15	aiXiv API	Verheiden	done	1	2612.02489 Diakin (cited)
+2026-12-15	aiXiv API	orthogonal sign rows maximal	done	10	none relevant
+2026-12-15	aiXiv API	unimodular lattice Hadamard	done	6	none relevant
+2026-12-15	AIRR	/search/?q=Hadamard, Verheiden, partial Hadamard, unimodular	NOT PERFORMED		page renders client-side; plain request returns no results
+2026-12-15	AIRR	/archive/2026-08 to 2026-12, title screen	done	289	no relevant title (Eriksson counting paper found via GitHub)
+2026-12-15	Zenodo records API	"partial Hadamard", most recent	done	14	23846437 (entries +-1,+-i) different object; 24853175 Banica counting; 25221567 predecessor; rest unrelated
+2026-12-15	OpenAlex	works citing Verheiden 1978 (W2075692487)	done	25	post-2023: Manjhi 2025 (public abstract read), 2023 circulant partial Hadamard chapter
+2026-12-15	OpenAlex	works citing Verheiden 1980 (W2090195440)	done	2	none after 2023
+2026-12-15	OpenAlex	works citing Beder 1998 (W1985502170)	done	15	post-2023: arXiv 2611.18232 (mutually unbiased bases), unrelated
+2026-12-15	OpenAlex	works citing Bulutoglu-Kaziska 2009 (W2073935483)	done	8	post-2023: Manjhi 2025; 2023 circulant chapter
+2026-12-15	OpenAlex	works citing Craigen et al. 2013 (W1971847304)	done	26	post-2023: weighing matrices, circulant partial Hadamard, Williamson; none on deficits

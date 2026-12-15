@@ -43,9 +43,9 @@ Automated requests failed for these; a failed request does not establish a paywa
 | Statement | Earlier source | This paper |
 |---|---|---|
 | Deficits 1–7: completion to a Hadamard matrix | Hall ($\le4$), Verheiden ($\le7$: 1978 partly by computer; 1980 Theorem 3.2 without) | Theorem 2 iterated; a lattice form of Verheiden's parity argument. Credited, not new |
-| Deficits 9, 10, 11, 13: integral columns of a rational completion | Verheiden, thesis p. 11 | Credited |
-| Deficits 9, 10, 11, 13: a further $\pm1$ row | not found in the sources read | stated as not found; the 1979 and 1980 papers unread |
-| Integral-to-$\pm1$ step via the characteristic vector $ne_1$ | not found; nearest: Verheiden 1980 Theorem 3.1 (parity normalization of a whole completion, effective at $r\le7$) and Mark's mod-8 congruence | the single-vector lattice form stated as not found; both credited |
+| Deficits 9, 10, 11, 13: integral columns of a rational completion | Verheiden, thesis p. 11 and 1979 p. 205 (remark at all four); 1980 Theorem 3.9 (a complete integral completion for $r\le12$) | Credited |
+| Deficits 9, 10, 11, 13: a further $\pm1$ row | not found in the sources read; Verheiden 1980, p. 344, asks whether further $\pm1$ rows can be added for $r\le12$ | Theorem 2; answers his question at 9, 10 and 11 |
+| Integral-to-$\pm1$ step via the characteristic vector $ne_1$ | not found; nearest: Verheiden 1980 Theorem 3.1 (parity normalization of a whole completion, valid at every $r$, giving $\pm1$ rows where the completion is integral, $r\le7$) and Mark's mod-8 congruence | the single-vector lattice form stated as not found; both credited |
 | Deficit set $\{8,12\}\cup\{14,15,\dots\}$ (Theorem 1), Theorem 3, bilinear test, two-block lift | not found | stated as not found |
 | Tensoring lemma | Bulutoglu–Kaziska | credited |
 | Known deficits 8, 12, 14, 19, $2^t(s-1)$ | Hall, Verheiden (12, 1980), Mark, Kline, Bulutoglu–Kaziska, Craigen et al. | credited; consistency with Theorem 2 checked by review E |
@@ -55,3 +55,19 @@ Automated requests failed for these; a failed request does not establish a paywa
 P1 PARTIAL. The Verheiden papers are now read; the author reports Bulutoglu–Kaziska and Beder unavailable (15 December 2026). If they remain unread, tagging needs the author's explicit acceptance of this partial state; an earlier release's acceptance does not carry over.
 
 Author's decision, 15 December 2026: P1 PARTIAL accepted for this release (Beder, Bulutoglu–Kaziska, Kneser, Goldberger–Strassler and Manjhi unread). A rescan within 7 days before any tag remains required.
+
+## Pre-publication rescan, 15 December 2026
+
+Run by the root agent at about 14:00 UTC, before any public step; query log in `audit/search/rescan-2026-12-15.tsv`. Coverage: 12 GitHub code queries and 4 repository queries; 5 arXiv API queries, newest first (one first hit a rate limit and succeeded on retry); the Hexagon all-submissions RSS feed and the complete December listing (2291 works, 2612.00001 to 2612.02361, titles screened with two keyword sets); aiXiv's documented search API, 6 queries; the AIRR monthly archives for August to December 2026 (289 papers; its search page renders in the browser and returned nothing to a plain request, so it is logged NOT PERFORMED); the Zenodo records API, query "partial Hadamard" (14 records); OpenAlex lists of works citing Verheiden 1978 and 1980, Beder, Bulutoglu–Kaziska and Craigen et al.
+
+Result: **no new prior work and no conflict.** Every hit was screened by title and, where the title left doubt, by abstract or source:
+
+- Diakin, hexagon:2612.00559 (aiXiv 2612.02489), the only hit for "Verheiden" on aiXiv: already cited; its maximal $28\times36$ array was checked by review E.
+- Counting papers on partial Hadamard matrices (Eriksson, AIRR ARR-2026-79SY4NJKH18HF8DW and `lluiseriksson/partial-hadamard-quadratic-c23c`; Banica, hexagon:2612.00499 and `teobanica/041`; Davis, arXiv:2603.30013): asymptotic counts, no maximality or deficit statement (source text grepped).
+- Zenodo 10.5281/zenodo.23846437 (completion for matrices with entries $\pm1,\pm i$), aiXiv 2611.03103 (Gram-defect repair), aiXiv 2610.01270 (mutually unbiased bases), hexagon:2612.00634 (maximal orthogonal partial Latin squares): different objects.
+- Manjhi, *Embedding into Hadamard matrices* (2025), the only post-2023 work citing both Verheiden 1978 and Bulutoglu–Kaziska: its public abstract treats embedding $J_n$, doubling and circulant partial Hadamard matrices of row sum 2 and 4, with no deficit or maximality statement. Its full text remains unread.
+- Kharaghani, Suda and Khobragade, arXiv:2312.12035 (embeddable partial Hadamard matrices and projective planes): an embeddability equivalence, no deficit set.
+
+Two notes on method. The Zenodo records API sits under a path that `zenodo.org/robots.txt` disallows for crawlers; it is Zenodo's documented public API and one query was made. Review D's earlier use of Hexagon's `/api/query` was on a path that `hexagonmath.org/robots.txt` disallows; this rescan used only the RSS feed and the `/list` pages, which are allowed.
+
+P1 stays PARTIAL as accepted by the author; the rescan adds no unread anchor.
