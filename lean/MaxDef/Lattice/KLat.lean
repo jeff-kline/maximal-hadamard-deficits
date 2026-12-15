@@ -13,14 +13,14 @@ namespace MaxDef.Lattice
 variable {n r : ℕ}
 
 /-- `x ↦ (B(x, a_i))_i`. -/
-def rowMap (A : Matrix (Fin r) (Fin n) ℤ) : (Fin n → ℚ) →ₗ[ℚ] (Fin r → ℚ) :=
+noncomputable def rowMap (A : Matrix (Fin r) (Fin n) ℤ) : (Fin n → ℚ) →ₗ[ℚ] (Fin r → ℚ) :=
   LinearMap.pi fun i => (Bn n).flip (rowQ A i)
 
 theorem rowMap_apply (A : Matrix (Fin r) (Fin n) ℤ) (x : Fin n → ℚ) (i : Fin r) :
     rowMap A x i = Bn n x (rowQ A i) := rfl
 
 /-- `K = {x ∈ M : B(x, a_i) = 0 for all rows}`. -/
-def Klat (A : Matrix (Fin r) (Fin n) ℤ) (m : ℕ) (i₀ : Fin n) (u : Fin n → Fin n → ℚ) :
+noncomputable def Klat (A : Matrix (Fin r) (Fin n) ℤ) (m : ℕ) (i₀ : Fin n) (u : Fin n → Fin n → ℚ) :
     Submodule ℤ (Fin n → ℚ) :=
   Mlat A m i₀ u ⊓ (LinearMap.ker (rowMap A)).restrictScalars ℤ
 

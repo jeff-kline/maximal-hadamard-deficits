@@ -18,7 +18,7 @@ theorem charOn_mono {c : Fin n → ℚ} {N₁ N₂ : Submodule ℤ (Fin n → �
   fun x hx => h2 x (h hx)
 
 /-- The lattice `M = L + (U ∩ L*)`. -/
-def Mlat (A : Matrix (Fin r) (Fin n) ℤ) (m : ℕ) (i₀ : Fin n) (u : Fin n → Fin n → ℚ) :
+noncomputable def Mlat (A : Matrix (Fin r) (Fin n) ℤ) (m : ℕ) (i₀ : Fin n) (u : Fin n → Fin n → ℚ) :
     Submodule ℤ (Fin n → ℚ) :=
   Llat A m i₀ ⊔ (Ulat n u ⊓ (Bn n).dualSubmodule (Llat A m i₀))
 

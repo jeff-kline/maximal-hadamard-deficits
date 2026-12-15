@@ -22,7 +22,7 @@ theorem Bn_self_pos (hpos : 0 < n) (x : Fin n → ℚ) (hx : x ≠ 0) : 0 < Bn n
   exact lt_of_le_of_ne h0 (fun h => hx (Bn_self_eq_zero n hpos x h.symm))
 
 /-- `∑ i, v i • k i`. -/
-def xv {d : ℕ} (k : Fin d → Fin n → ℚ) (v : Fin d → ℚ) : Fin n → ℚ := ∑ i, v i • k i
+noncomputable def xv {d : ℕ} (k : Fin d → Fin n → ℚ) (v : Fin d → ℚ) : Fin n → ℚ := ∑ i, v i • k i
 
 section Gram
 variable {d : ℕ} (k : Fin d → Fin n → ℚ) (G : Matrix (Fin d) (Fin d) ℤ)

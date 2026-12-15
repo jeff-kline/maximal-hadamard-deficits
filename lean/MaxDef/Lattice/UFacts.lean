@@ -41,7 +41,7 @@ theorem u_expand (y : Fin n → ℚ) : y = ∑ i, Bn n y (u i) • u i := by
   exact hg.symm
 
 /-- The integer span of `u`. -/
-def Ulat : Submodule ℤ (Fin n → ℚ) := Submodule.span ℤ (Set.range u)
+noncomputable def Ulat : Submodule ℤ (Fin n → ℚ) := Submodule.span ℤ (Set.range u)
 
 include hu in
 theorem Ulat_integral : IntegralOn n (Ulat n u) := by
