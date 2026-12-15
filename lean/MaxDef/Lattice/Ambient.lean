@@ -22,6 +22,16 @@ def blockRow (k : ℕ) (a b f g : ℤ) (p : Fin k × Fin 4) : Fin (k * 4) → �
   fun j => if (finProdFinEquiv.symm j).1 = p.1 then
     (Hq a b f g p.2 (finProdFinEquiv.symm j).2 : ℚ) else 0
 
+theorem ite_mul_ite_sum {k : ℕ} (a b : Fin k) (x y : ℚ) :
+    ∑ t : Fin k, (if t = a then x else 0) * (if t = b then y else 0) =
+      if a = b then x * y else 0 := by
+  rw [Finset.sum_eq_single a]
+  · by_cases h : a = b <;> simp [h]
+  · intro t _ ht
+    simp [ht]
+  · intro h
+    exact absurd (Finset.mem_univ a) h
+
 theorem blockRow_dot (k : ℕ) (a b f g : ℤ) (p p' : Fin k × Fin 4) :
     blockRow k a b f g p ⬝ᵥ blockRow k a b f g p' =
       if p = p' then ((a ^ 2 + b ^ 2 + f ^ 2 + g ^ 2 : ℤ) : ℚ) else 0 := by
@@ -32,17 +42,8 @@ theorem blockRow_dot (k : ℕ) (a b f g : ℤ) (p p' : Fin k × Fin 4) :
   have h1 : ∀ s : Fin 4, ∑ t : Fin k,
       (if t = p.1 then (Hq a b f g p.2 s : ℚ) else 0) *
         (if t = p'.1 then (Hq a b f g p'.2 s : ℚ) else 0) =
-      if p.1 = p'.1 then (Hq a b f g p.2 s : ℚ) * (Hq a b f g p'.2 s : ℚ) else 0 := by
-    intro s
-    by_cases h : p.1 = p'.1
-    · subst h
-      simp
-    · simp [h, ite_mul, mul_ite, Finset.sum_ite_eq]
-      intro t
-      by_cases ht : t = p.1
-      · subst ht
-        simp [h]
-      · simp [ht]
+      if p.1 = p'.1 then (Hq a b f g p.2 s : ℚ) * (Hq a b f g p'.2 s : ℚ) else 0 :=
+    fun s => ite_mul_ite_sum p.1 p'.1 _ _
   simp only [h1]
   have hq := Hq_orth a b f g p.2 p'.2
   have hq' : ∑ s : Fin 4, (Hq a b f g p.2 s : ℚ) * (Hq a b f g p'.2 s : ℚ) =
