@@ -1,6 +1,7 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[hmargin=.88in,top=.85in,bottom=.8in,headheight=14pt,headsep=15pt,footskip=28pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\usepackage{booktabs}
 \usepackage[expansion=false]{microtype}
 \ifdefined\pdfgentounicode\input{glyphtounicode}\pdfgentounicode=1\fi
 \definecolor{ink}{HTML}{184965}
@@ -63,7 +64,26 @@ Theorem~\ref{thm:global} does not say that each such deficit occurs at every lar
 Let $4\mid n$ and let $A$ consist of $n-d$ mutually orthogonal $\pm1$ rows of length $n$. If $d\in\{1,2,\dots,7\}\cup\{9,10,11,13\}$, then some $\pm1$ row is orthogonal to every row of $A$.
 \end{theorem}
 
-Applied repeatedly, Theorem~\ref{thm:forbidden} recovers Verheiden's theorem for deficits at most $7$, and shows that at least $1$, $2$, $3$ and $1$ further rows can be added at deficits $9$, $10$, $11$ and $13$. It does not say that a set of deficit $9$, $10$, $11$ or $13$ extends to a Hadamard matrix; at the lengths of Theorem~\ref{thm:window}, some sets of these deficits have a maximal extension with exactly $1$, $2$, $3$ and $1$ more rows (Section~\ref{sec:sharp}).
+Applied repeatedly, Theorem~\ref{thm:forbidden} recovers Verheiden's theorem for deficits at most $7$, and shows that at least $1$, $2$, $3$ and $1$ further rows can be added at deficits $9$, $10$, $11$ and $13$. It does not say that a set of deficit $9$, $10$, $11$ or $13$ extends to a Hadamard matrix; at the lengths of Theorem~\ref{thm:window}, some sets of these deficits have a maximal extension with exactly $1$, $2$, $3$ and $1$ more rows (Section~\ref{sec:sharp}). Table~\ref{tab:verheiden} shows, for every deficit, whether a further $\pm1$ row can always be added; up to deficit $12$, this is the part of Verheiden's question that asks for further $\pm1$ rows rather than a Hadamard completion.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lll}
+\toprule
+Deficit $d$ & Can a further $\pm1$ row always be added? & Source\\
+\midrule
+$1$--$4$ & Yes; it extends to a Hadamard matrix & Hall~\cite[Theorem~3.1]{verheiden78}\\
+$5$--$7$ & Yes; it extends to a Hadamard matrix & Verheiden~\cite[Theorem~3.6]{verheiden78}, \cite[Theorem~3.2]{verheiden80}\\
+$8$ & No & Hall's example~\cite[p.~17]{verheidenthesis}\\
+$9$, $10$, $11$ & Yes; at least $1$, $2$, $3$ further rows & Theorem~\ref{thm:forbidden}\\
+$12$ & No & Verheiden's example~\cite[p.~344]{verheiden80}\\
+$13$ & Yes; at least $1$ further row & Theorem~\ref{thm:forbidden}\\
+$14$ and above & No & Theorem~\ref{thm:global}\\
+\bottomrule
+\end{tabular}
+\caption{Sets of $n-d$ mutually orthogonal $\pm1$ rows of length $n$. ``No'' means that some set of deficit $d$ is maximal; by Theorem~\ref{thm:global} such sets exist at every length that is a sufficiently large power of two.}
+\label{tab:verheiden}
+\end{table}
 
 \begin{theorem}\label{thm:window}
 Let $h$ be the order of a Hadamard matrix, including $h=1$ and $h=2$, and let $(b,M)$ be one of

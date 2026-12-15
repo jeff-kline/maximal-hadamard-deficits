@@ -15,6 +15,20 @@ Before this paper, Hall had shown that deficits 1 to 4 never occur for maximal s
 - **Exact deficits at four families of lengths (Theorem 3).** For every Hadamard order $h$, including 1 and 2, and $(b,M)$ equal to $(28,16)$, $(32,19)$, $(36,21)$ or $(40,23)$, the deficits at most $Mh$ of maximal sets of length $bh$ are exactly 0, 8, 12 and every integer from 14 to $Mh$. When $h\ge2$, the same holds for deficits up to 20 at length $20h$ and up to 26 at length $24h$.
 - **Two ways to combine maximal arrays.** A bilinear test shows that two maximal arrays of width $b$ with a common sub-array can fill the blocks of a Kronecker product with a Hadamard matrix in any proportion and stay maximal. A two-block lift places a maximal array of width $2b$ in two blocks; a $43\times64$ array gives deficit 21 at every length $32h$ with $h\ge2$. Seventy-three certificates of widths 20 to 40 supply the inputs, checked by `make verify`.
 
+Table 1 of the paper shows, for every deficit, whether a further $\pm1$ row can always be added; up to deficit 12, this is the part of Verheiden's 1980 question that asks for further $\pm1$ rows rather than a Hadamard completion:
+
+| Deficit | Can a further $\pm1$ row always be added? | Source |
+|---|---|---|
+| 1–4 | Yes; it extends to a Hadamard matrix | Hall (see Verheiden 1978, Theorem 3.1) |
+| 5–7 | Yes; it extends to a Hadamard matrix | Verheiden 1978, Theorem 3.6; 1980, Theorem 3.2 |
+| 8 | No | Hall's example (Verheiden's thesis, p. 17) |
+| 9, 10, 11 | Yes; at least 1, 2, 3 further rows | Theorem 2 |
+| 12 | No | Verheiden's example (1980, p. 344) |
+| 13 | Yes; at least 1 further row | Theorem 2 |
+| 14 and above | No | Theorem 1 |
+
+"No" means that some set of that deficit is maximal; by Theorem 1 such sets exist at every length that is a sufficiently large power of two.
+
 The following are not new. Theorem 2 for $1\le d\le7$, applied repeatedly, is Verheiden's theorem, which he proved first partly by computer and later without; our proof of it is a lattice analogue of his parity argument. Its integral form at deficits 9, 10, 11 and 13 is Verheiden's: a remark at all four, and a complete integral completion at 9, 10 and 11. The classification of unimodular lattices of small rank is Kneser's, and the lemma that a maximal array tensored with a Hadamard matrix is maximal is Bulutoglu and Kaziska's. We did not find Theorem 1, the exclusion of deficits 9, 10, 11 and 13, Theorem 3, the bilinear test or the two-block lift in the sources we searched; we did not obtain the full texts of the papers of Beder, of Bulutoglu and Kaziska and of Kneser, or of several background papers. The [prior-work record](audit/PRIOR-ART.md) lists the sources searched and their limits.
 
 ## Earlier work

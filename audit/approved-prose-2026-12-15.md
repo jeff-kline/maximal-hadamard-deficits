@@ -39,3 +39,11 @@ After the Verheiden 1979 and 1980 papers were read, the author approved ("approv
 About: "Maximal partial Hadamard matrices: the positive deficits that occur are exactly 8, 12 and every integer from 14 on; deficits 9, 10, 11 and 13 always allow another ±1 row." (author: "you recommendation is fine")
 
 Topics: combinatorics, experimental-mathematics, hadamard-matrices, mathematics, partial-hadamard-matrices, unimodular-lattices, discrete-mathematics (author: "ok"). Set on the private repository on 15 December 2026.
+
+## Table 1 and its README copy (approved 15 December 2026)
+
+After an outside reader suggested a deficit-by-deficit table for Verheiden's 1980 question, the author asked for one ("could you produce a table like that in the draft?"). The paper's Table 1, its lead sentence ("Table 1 collects the answers, deficit by deficit, to the question Verheiden asked for deficits at most 12.") and caption, and the README copy in *What is new* were shown verbatim and approved ("yes"). The reader's proposed abstract rewrite was not adopted: it dropped "over all lengths" and said "settle the remaining cases", while Theorem 2 answers only the further-row part of the question at 9, 10 and 11. The approved abstract is unchanged.
+
+Lead sentences revised after the cold check (audit/claims-table.md) and approved ("approved"), 15 December 2026:
+- Paper: "Table 1 shows, for every deficit, whether a further $\pm1$ row can always be added; up to deficit 12, this is the part of Verheiden's question that asks for further $\pm1$ rows rather than a Hadamard completion."
+- README: "Table 1 of the paper shows, for every deficit, whether a further $\pm1$ row can always be added; up to deficit 12, this is the part of Verheiden's 1980 question that asks for further $\pm1$ rows rather than a Hadamard completion:"
