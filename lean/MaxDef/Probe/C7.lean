@@ -2,6 +2,7 @@ import MaxDef.Probe.C6
 
 set_option profiler true
 set_option profiler.threshold 100
+set_option maxHeartbeats 1000000
 
 namespace MaxDef.Probe
 
