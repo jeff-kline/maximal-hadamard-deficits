@@ -20,3 +20,7 @@ Not covered: other operating systems and TeX distributions; a tag or provider ar
 ## Rerun at 4c361c7
 
 Commit `4c361c760e46e7247c2dcb108b4975fe004d2b6b` differs from d2f87cf only in records (`ADMISSION.md`, this file, the manifest, and `audit/inputs/`: the two data files the frozen working note links to, a placeholder for an excluded earlier note, and a path fix in the input digests). From a clean `git archive 4c361c7` extraction: `make -s verify` with Node.js absent prints `Verification transcript MATCH`; `make -s paper` gives SHA-256 `7c2120584165f40481ad0a49ccf26ce4a375c8de299b45d3da538f0dc00b6d4b`; every manifest digest checks.
+
+## Rerun at 123a8f9
+
+Commit `123a8f9` changes the paper and README (Verheiden credit, revised abstract), so the reading copy changed. From a clean `git archive 123a8f9` extraction: `make -s verify` with Node.js absent prints `Verification transcript MATCH`; two `make -s paper` builds both give SHA-256 `a3c8eee4a3ab6ff1f03d47c14c6ff5fe7cd0fec78bfa061ef4369e831fc62b15`, equal to the committed PDF and the hash in `VERIFICATION.md`; every manifest digest checks. Neither verifier nor `code/expanded.json` changed.
