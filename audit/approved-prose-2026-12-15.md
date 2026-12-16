@@ -65,3 +65,7 @@ The author approved the version 1.1.0 text item by item ("1 B is better; 2 > ok.
 7. Records: CORRECTIONS.md 1.1.0 line, VERIFICATION.md Lean section, ADMISSION.md candidate section, CITATION.cff.
 
 The author approved adding the same abstract sentence to the README introduction, which repeats the abstract ("yes", 15 December 2026).
+
+## Credit correction text (approved 15 December 2026)
+
+After a cold check ([report](kolpakov-credit-check.md)), the author approved the credit-correction wording ("approved; yes, found in our own review"): the abstract sentences crediting Kolpakov at deficits 9, 10 and 11, the introduction paragraph on Kolpakov's repository, the Correction (15 December 2026) section of the paper, README and CORRECTIONS.md, and the credit sentences in the What-is-new paragraph, Section 2, after Corollary 9, Section 5, and the README bullet, table, status line and Earlier work. The author confirmed that the error was found in our own review and not reported to us.
