@@ -1,6 +1,20 @@
 # Release record
 
-**Current verdict: ADMITTED.** Version 1.0.0, 15 December 2026 (Chicago). Jeffery Kline. Admission is a release decision, not peer review or a certificate of correctness. Independent human expert review remains outstanding.
+**Current verdict: ADMITTED for version 1.0.0. Version 1.1.0 is a release candidate and is not yet admitted.**
+
+## Version 1.1.0 (candidate)
+
+Version 1.1.0 adds a Lean 4 formalization (`lean/`) of Theorems 1 and 2 and of Theorem 3 for $(b,M)=(32,19)$, with the classification of unimodular lattices of small rank as a hypothesis, described in a new paragraph of Section 6 of the paper, a sentence of the abstract and the README. No theorem or proof of version 1.0.0 changed. The author approved the formalization's scope (Theorem 2 by the lattice route, then Theorems 1 and 3 at width 32, developed on a public `lean` branch) on 15 December 2026 ("i think b is worth it"; "yes, create the lean branch and push rounds"). The new reader-facing text awaits the author's approval.
+
+| Gate | State | Evidence |
+| --- | --- | --- |
+| P1 · Prior work | PENDING (short rescan) | Version 1.1.0 makes no new priority claim. The P1 PARTIAL of version 1.0.0, accepted by the author, is unchanged. |
+| A1 · Claims and verification | PENDING (prose check) | [Lean statement review](audit/lean-statement-fidelity.md): no defects; its three notes are applied (the Kneser hypothesis is named in every description, the `global` docstring, the unused hypothesis recorded). [Kneser hypothesis check](audit/kneser-hypothesis-check.md). Cold check of the reader-facing Lean text: pending. |
+| R1 · Reproduction and archive | PENDING (CI on the release commit, tag, release and Zenodo record) | |
+
+## Version 1.0.0
+
+**Verdict: ADMITTED.** Version 1.0.0, 15 December 2026 (Chicago). Jeffery Kline. Admission is a release decision, not peer review or a certificate of correctness. Independent human expert review remains outstanding.
 
 December 15, 2026. This is the record for version 1.0.0 of *Which deficits occur for maximal partial Hadamard matrices?*, a sequel to *Partial Hadamard matrices with deficit near* $n^{2/3}$ (doi:10.5281/zenodo.25221567). The author approved the title, abstract and README introduction on 15 December 2026 ([approved text](audit/approved-prose-2026-12-15.md)). Jeffery Kline's [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) governs the release decision.
 

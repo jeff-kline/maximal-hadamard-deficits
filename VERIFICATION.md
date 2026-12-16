@@ -9,6 +9,12 @@ The two verifiers concern the finite data and the coverage arithmetic. The gener
 
 Run `make paper` to rebuild [the PDF](paper/main.pdf) with pdfLaTeX (packages geometry, amsmath, amssymb, amsthm, fancyhdr, xcolor, microtype, hyperref), using three passes and a fixed timestamp. Two builds give identical bytes.
 
+## Lean formalization
+
+`make lean` checks that `lean/tools/gen_width32.py` regenerates the width-32 Lean data from `code/expanded.json`, builds the Lean 4 project in `lean/` (Lean v4.36.0, Mathlib pinned in `lean/lake-manifest.json`) and prints the axioms of the declarations listed in `lean/MaxDefAudit.lean`. Each uses only `propext`, `Classical.choice` and `Quot.sound`, and the project contains no `sorry`, no `native_decide` and no `axiom`; the width-32 searches and records are checked by `decide +kernel`. The build takes about 15 minutes on a GitHub runner after the Mathlib cache download. It was not run on the author's laptop. GitHub Actions runs it on every push to `main` or `lean` that changes `lean/` or `code/expanded.json` ([workflow](.github/workflows/lean.yml)); the release record will name the run on the release commit.
+
+The classification of unimodular lattices is a hypothesis of the formal statements (`KneserNormOne` in `lean/MaxDef/Basic.lean`), not a theorem of the formalization; [`audit/kneser-hypothesis-check.md`](audit/kneser-hypothesis-check.md) checks the ranks at which it holds against published tables. The paper's Formal verification paragraph (Section 6) and the README state what is formalized; everything else is proved on paper. A process-separated AI review compared the Lean statements with the paper ([statement review](audit/lean-statement-fidelity.md)), and another checked the reader-facing descriptions against the Lean source ([prose check](audit/lean-prose-check.md)). The files in `lean/rounds/` record the orchestrator's review of each development round.
+
 The release manifest gives SHA-256 digests of the tracked files. Run `shasum -a 256 -c MANIFEST.sha256` in an extracted candidate to verify them. [Manifest](MANIFEST.sha256)
 
 ## Candidate record
