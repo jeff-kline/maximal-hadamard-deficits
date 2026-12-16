@@ -9,7 +9,7 @@ Version 1.1.0 adds a Lean 4 formalization (`lean/`) of Theorems 1 and 2 and of T
 | Gate | State | Evidence |
 | --- | --- | --- |
 | P1 · Prior work | PENDING (short rescan) | Version 1.1.0 makes no new priority claim. The P1 PARTIAL of version 1.0.0, accepted by the author, is unchanged. |
-| A1 · Claims and verification | PENDING (prose check) | [Lean statement review](audit/lean-statement-fidelity.md): no defects; its three notes are applied (the Kneser hypothesis is named in every description, the `global` docstring, the unused hypothesis recorded). [Kneser hypothesis check](audit/kneser-hypothesis-check.md). Cold check of the reader-facing Lean text: pending. |
+| A1 · Claims and verification | PENDING (prose check) | [Lean statement review](audit/lean-statement-fidelity.md): no defects; notes 1 and 3 are applied (the Kneser hypothesis is named in every description; the `global` docstring names both sentences of Theorem 1); note 2, the unused hypothesis `hd` of `forbidden`, is recorded in the review only. [Kneser hypothesis check](audit/kneser-hypothesis-check.md). Cold check of the reader-facing Lean text: pending. |
 | R1 · Reproduction and archive | PENDING (CI on the release commit, tag, release and Zenodo record) | |
 
 ## Version 1.0.0
