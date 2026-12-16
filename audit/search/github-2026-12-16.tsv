@@ -1,0 +1,7 @@
+2026-12-16	code	"unimodular lattice partial hadamard"	0	no hits
+2026-12-16	code	"characteristic vector hadamard row"	0	no hits
+2026-12-16	code	"maximal partial hadamard"	2	Nuel-code/Defi-discovery-: data/latest_run.json, data/runs/run_2026-12-16T03-42-57Z.json; unrelated
+2026-12-16	code	"Kneser unimodular hadamard"	0	no hits
+2026-12-16	code	"theta lattice completion"	0	no hits; the note's own file name
+2026-12-16	repo-file	sashakolpakov/butson_towers main 1ce1912, manuscripts/*.tex: unimodular|characteristic vector|Kneser|deficit	0	none of the three Hexagon manuscripts contains the argument
+2026-12-16	api	repos/sashakolpakov/butson_towers/releases	0	no GitHub releases
