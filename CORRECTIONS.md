@@ -7,7 +7,7 @@ After publication, report a correction through the repository issue tracker and 
 ## Versions
 
 - 1.0.0: admitted 15 December 2026; tag `v1.0.0` (commit 383d400), version DOI [10.5281/zenodo.25249135](https://doi.org/10.5281/zenodo.25249135). The tagged reading copy carries no DOI on its title page; the living copy adds it.
-- 1.1.0: release candidate, 15 December 2026. Adds a Lean 4 formalization (`lean/`, `make lean`) of Theorems 1 and 2 and of Theorem 3 for $(b,M)=(32,19)$, with the classification of unimodular lattices as a hypothesis, described in a new paragraph of Section 6, a sentence of the abstract and the README. No theorem or proof changed. It also corrects the credit for Theorem 2 (below).
+- 1.1.0: admitted 15 December 2026; tag `v1.1.0` (commit 7e48fa9), version DOI [10.5281/zenodo.25263931](https://doi.org/10.5281/zenodo.25263931). The tagged reading copy carries no DOI on its title page; the living copy adds it. Adds a Lean 4 formalization (`lean/`, `make lean`) of Theorems 1 and 2 and of Theorem 3 for $(b,M)=(32,19)$, with the classification of unimodular lattices as a hypothesis, described in a new paragraph of Section 6, a sentence of the abstract and the README. No theorem or proof changed. It also corrects the credit for Theorem 2 (below).
 
 ## Correction (15 December 2026)
 
