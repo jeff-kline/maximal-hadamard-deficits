@@ -51,3 +51,15 @@ Lead sentences revised after the cold check (audit/claims-table.md) and approved
 ## Certificate-count sentence (approved 15 December 2026)
 
 An outside reader noted that "seventy-three finite arrays of widths 20 to 40" is inaccurate: 21 of the 73 records hold an array of width $2b$ (40 to 64) and 30 hold two arrays. Approved fix ("ok, fix it"): paper, "Seventy-three certified records for block widths $b$ from $20$ to $40$, each checked by an exact program, supply the inputs, and an induction on $h$ covers every interval."; README, "Seventy-three certified records for block widths 20 to 40 supply the inputs, checked by `make verify`." Documentation only; Section 6 already described the records correctly. The same inaccuracy in the README verification paragraph ("small orthogonal arrays at widths 20 to 40") was aligned under that approval: "small orthogonal arrays for block widths 20 to 40, some of twice the block width".
+
+## Version 1.1.0 Lean text (approved 15 December 2026)
+
+The author approved the version 1.1.0 text item by item ("1 B is better; 2 > ok. 3 > okay. 4. ok. 5. ok. 6 and 7 ok.") after two cold checks of the Lean description ([prose check](lean-prose-check.md)).
+
+1. Abstract sentence, option B of two: "Lean~4 checks the positive deficits over all lengths, the first further row at deficits 9, 10, 11 and 13, and the deficits at lengths $32h$, assuming the lattice classification where needed."
+2. Section 6, changed sentence: "Both checks concern the finite data and the coverage arithmetic. The general arguments are the proofs above; the formalization described next also checks the lattice proof and, at width $32$, the other arguments."
+3. Section 6, the paragraph "Formal verification", as in `paper/main.tex` at this commit.
+4. README status line for the version 1.1.0 candidate.
+5. README What-is-new bullet "A Lean formalization (new in version 1.1.0)".
+6. README Lean paragraph and verification-status table.
+7. Records: CORRECTIONS.md 1.1.0 line, VERIFICATION.md Lean section, ADMISSION.md candidate section, CITATION.cff.

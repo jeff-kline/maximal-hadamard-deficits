@@ -4,7 +4,7 @@
 
 ## Version 1.1.0 (candidate)
 
-Version 1.1.0 adds a Lean 4 formalization (`lean/`) of Theorems 1 and 2 and of Theorem 3 for $(b,M)=(32,19)$, with the classification of unimodular lattices of small rank as a hypothesis, described in a new paragraph of Section 6 of the paper, a sentence of the abstract and the README. No theorem or proof of version 1.0.0 changed. The author approved the formalization's scope (Theorem 2 by the lattice route, then Theorems 1 and 3 at width 32, developed on a public `lean` branch) on 15 December 2026 ("i think b is worth it"; "yes, create the lean branch and push rounds"). The new reader-facing text awaits the author's approval.
+Version 1.1.0 adds a Lean 4 formalization (`lean/`) of Theorems 1 and 2 and of Theorem 3 for $(b,M)=(32,19)$, with the classification of unimodular lattices of small rank as a hypothesis, described in a new paragraph of Section 6 of the paper, a sentence of the abstract and the README. No theorem or proof of version 1.0.0 changed. The author approved the formalization's scope (Theorem 2 by the lattice route, then Theorems 1 and 3 at width 32, developed on a public `lean` branch) on 15 December 2026 ("i think b is worth it"; "yes, create the lean branch and push rounds"). On 15 December 2026 the author approved the new reader-facing text (the abstract sentence, the changed sentence and the Formal verification paragraph of Section 6, the README status, bullet, Lean paragraph and table, and the records), choosing the shorter of two abstract sentences ([approved text](audit/approved-prose-2026-12-15.md)).
 
 | Gate | State | Evidence |
 | --- | --- | --- |

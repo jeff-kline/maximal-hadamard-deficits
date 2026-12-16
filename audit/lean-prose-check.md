@@ -63,3 +63,7 @@ Required fixes 1–4 applied: the abstract sentence now reads "Lean~4 checks the
 ## Second cold check (2026-12-15)
 
 A further cold check (Claude Sonnet, fresh context) of the sentences changed between 08d5ac2 and 1410aee found no overstatement (Verdict: PASS WITH FIXES, clarity only). Applied: the abstract sentence now reads "Lean~4 checks the positive deficits over all lengths, the first further row at deficits 9, 10, 11 and 13, and the deficits at lengths $32h$, with the classification of unimodular lattices as a hypothesis wherever it is used."; the sentences on the verifiers in Section 6 and VERIFICATION.md say that Lean checks the lattice proof and, at width 32, the other arguments.
+
+## Author's choice (2026-12-15)
+
+The author chose the shorter abstract sentence: "... and the deficits at lengths $32h$, assuming the lattice classification where needed." It replaces the checked clause "with the classification of unimodular lattices as a hypothesis wherever it is used" by an equivalent one; "where needed" keeps the existence statements (`window32_exists`, `global_exists`) free of the hypothesis, as in the Lean source.
