@@ -1,4 +1,4 @@
-.PHONY: verify verify-node paper
+.PHONY: verify verify-node lean paper
 PYTHON ?= python3
 PDFLATEX ?= pdflatex
 NODE ?= node
@@ -20,6 +20,12 @@ verify-node:
 	@"$(NODE)" code/check-expanded.mjs > build/verification-node.txt
 	@diff -u code/checks/expected.txt build/verification-node.txt
 	@echo 'Node transcript MATCH'
+
+# Lean 4 formalization (Lean v4.36.0, Mathlib pinned in lean/lake-manifest.json); needs elan and network
+# access. About 15 minutes on a GitHub runner after the Mathlib cache download.
+lean:
+	$(PYTHON) lean/tools/gen_width32.py --check
+	cd lean && lake exe cache get && lake build MaxDef && lake env lean MaxDefAudit.lean
 
 paper:
 	@mkdir -p build

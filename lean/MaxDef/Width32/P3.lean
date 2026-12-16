@@ -10,8 +10,6 @@ Mirror of this exact search outside Lean: nodes = 303075, pruning rows = 13, sol
 sign `|V| = 28`, chunk depth 4 (16 chunks).
 -/
 
-set_option profiler true
-set_option profiler.threshold 200
 set_option maxHeartbeats 1000000
 
 namespace MaxDef.W32.P3

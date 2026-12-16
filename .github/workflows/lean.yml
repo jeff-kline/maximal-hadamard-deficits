@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Lean build for the formalization in lean/.
-# Runs on pushes to main or lean that touch lean/ (and on manual dispatch); a newer push cancels a
+# Runs on pushes to main or lean that touch lean/ or code/expanded.json (and on manual dispatch); a newer push cancels a
 # superseded run; no GitHub cache of .lake; 30-minute timeout.
 name: lean
 on:
@@ -8,6 +8,7 @@ on:
     branches: [main, lean]
     paths:
       - 'lean/**'
+      - 'code/expanded.json'
       - '.github/workflows/lean.yml'
   workflow_dispatch:
 permissions:
@@ -17,7 +18,6 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    if: ${{ !contains(github.event.head_commit.message, '[quick]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -29,6 +29,8 @@ jobs:
           lake-package-directory: lean
           build: false
           use-github-cache: false
+      - name: Check that the width-32 Lean data are generated from code/expanded.json
+        run: python3 lean/tools/gen_width32.py --check
       - name: Build MaxDef
         working-directory: lean
         run: time lake build MaxDef
@@ -52,46 +54,3 @@ jobs:
             echo "non-standard axiom output (sorryAx expected while ALLOW_SORRY is present)"; if [ $strict = 1 ]; then exit 1; fi
           fi
           if [ $strict = 1 ]; then echo "No placeholders found; every audited declaration uses only the standard axioms."; else echo "ALLOW_SORRY present: development run, not a release check."; fi
-  probe:
-    if: contains(github.event.head_commit.message, '[probe]')
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        p: [0, 1, 2, 3, 4]
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
-        with:
-          lake-package-directory: lean
-          build: false
-          use-github-cache: false
-      - name: Build the width-32 module for one array
-        working-directory: lean
-        run: time lake build MaxDef.Width32.P${{ matrix.p }}
-      - name: Print axioms of the width-32 declarations
-        working-directory: lean
-        run: |
-          p=${{ matrix.p }}
-          printf 'import MaxDef.Width32.P%s\n#print axioms MaxDef.W32.P%s.vP_complete\n#print axioms MaxDef.W32.P%s.Vset_valid\n#print axioms MaxDef.W32.P%s.search\n' $p $p $p $p > AuditW32.lean
-          lake env lean AuditW32.lean | tee axioms-w32.txt
-          if grep -E 'sorryAx|Lean.ofReduceBool|trustCompiler' axioms-w32.txt; then exit 1; fi
-  quick:
-    if: contains(github.event.head_commit.message, '[quick]')
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
-        with:
-          lake-package-directory: lean
-          build: false
-          use-github-cache: false
-      - name: Build the block-construction modules (development check)
-        working-directory: lean
-        run: time lake build MaxDef.Mix.Had MaxDef.Mix.Family MaxDef.Mix.Cols MaxDef.Mix.Lift MaxDef.Mix.Pair MaxDef.Mix.Double MaxDef.Width32.Cover MaxDef.Width32.Link MaxDef.Width32.Basis
