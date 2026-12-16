@@ -4,11 +4,13 @@
 
 ## Version 1.1.0 (candidate)
 
+**Credit correction folded in.** On 15 December 2026 a review found that Kolpakov had given the lattice argument of Section 2, with Theorem 2 at deficits up to 11, in a public repository dated 4 December 2026 (see [CORRECTIONS.md](CORRECTIONS.md) and the [prior-work record](audit/PRIOR-ART.md)). The author chose to fold the correction into version 1.1.0 ("go ahead", 15 December 2026). This reopens P1 and A1 for the changed sentences of the abstract, the introduction, Section 2, the README and the new correction section.
+
 Version 1.1.0 adds a Lean 4 formalization (`lean/`) of Theorems 1 and 2 and of Theorem 3 for $(b,M)=(32,19)$, with the classification of unimodular lattices of small rank as a hypothesis, described in a new paragraph of Section 6 of the paper, a sentence of the abstract and the README. No theorem or proof of version 1.0.0 changed. The author approved the formalization's scope (Theorem 2 by the lattice route, then Theorems 1 and 3 at width 32, developed on a public `lean` branch) on 15 December 2026 ("i think b is worth it"; "yes, create the lean branch and push rounds"). On 15 December 2026 the author approved the new reader-facing text (the abstract sentence, the changed sentence and the Formal verification paragraph of Section 6, the README status, bullet, Lean paragraph and table, and the records), choosing the shorter of two abstract sentences ([approved text](audit/approved-prose-2026-12-15.md)).
 
 | Gate | State | Evidence |
 | --- | --- | --- |
-| P1 · Prior work | PENDING (short rescan) | Version 1.1.0 makes no new priority claim. The P1 PARTIAL of version 1.0.0, accepted by the author, is unchanged. |
+| P1 · Prior work | PENDING (credit correction) | Version 1.1.0 corrects the credit for Theorem 2: Kolpakov's repository (commit 640bcc4, 4 December 2026) has the lattice argument and deficits up to 11; deficit 13 not found there. The P1 PARTIAL of version 1.0.0 (unread full texts) is otherwise unchanged and needs the author's acceptance again for this version. |
 | A1 · Claims and verification | PENDING (prose check) | [Lean statement review](audit/lean-statement-fidelity.md): no defects; notes 1 and 3 are applied (the Kneser hypothesis is named in every description; the `global` docstring names both sentences of Theorem 1); note 2, the unused hypothesis `hd` of `forbidden`, is recorded in the review only. [Kneser hypothesis check](audit/kneser-hypothesis-check.md). Cold check of the reader-facing Lean text: pending. |
 | R1 · Reproduction and archive | PENDING (CI on the release commit, tag, release and Zenodo record) | |
 
