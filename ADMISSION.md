@@ -10,7 +10,7 @@ Version 1.1.0 adds a Lean 4 formalization (`lean/`) of Theorems 1 and 2 and of T
 
 | Gate | State | Evidence |
 | --- | --- | --- |
-| P1 · Prior work | PENDING (credit correction) | Version 1.1.0 corrects the credit for Theorem 2: Kolpakov's repository (commit 640bcc4, 4 December 2026) has the lattice argument and deficits up to 11; deficit 13 not found there. The P1 PARTIAL of version 1.0.0 (unread full texts) is otherwise unchanged and needs the author's acceptance again for this version. |
+| P1 · Prior work | PARTIAL, accepted by the author for version 1.1.0 ("P1 partial accepted", 15 December 2026) | Version 1.1.0 corrects the credit for Theorem 2: Kolpakov's repository (commit 640bcc4, 4 December 2026) has the lattice argument and deficits up to 11; deficit 13 not found there. The P1 PARTIAL of version 1.0.0 (unread full texts) is otherwise unchanged; the author accepted it again for this version. A credit-correction cold check is recorded in [kolpakov-credit-check.md](audit/kolpakov-credit-check.md). |
 | A1 · Claims and verification | PENDING (prose check) | [Lean statement review](audit/lean-statement-fidelity.md): no defects; notes 1 and 3 are applied (the Kneser hypothesis is named in every description; the `global` docstring names both sentences of Theorem 1); note 2, the unused hypothesis `hd` of `forbidden`, is recorded in the review only. [Kneser hypothesis check](audit/kneser-hypothesis-check.md). Cold check of the reader-facing Lean text: pending. |
 | R1 · Reproduction and archive | PENDING (CI on the release commit, tag, release and Zenodo record) | |
 
