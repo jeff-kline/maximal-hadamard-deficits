@@ -63,3 +63,5 @@ The author approved the version 1.1.0 text item by item ("1 B is better; 2 > ok.
 5. README What-is-new bullet "A Lean formalization (new in version 1.1.0)".
 6. README Lean paragraph and verification-status table.
 7. Records: CORRECTIONS.md 1.1.0 line, VERIFICATION.md Lean section, ADMISSION.md candidate section, CITATION.cff.
+
+The author approved adding the same abstract sentence to the README introduction, which repeats the abstract ("yes", 15 December 2026).
